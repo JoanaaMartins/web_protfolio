@@ -9,9 +9,10 @@
   :root {
     --bg: #f5f2ee;
     --ink: #1a1714;
-    --muted: #8a8480;
-    --accent: #c9a96e;
-    --line: #d8d3cc;
+    --muted: #524e4b;
+    --accent: #7a5a1a;
+    --accent-on-dark: #d4ab5a;
+    --line: #c8c2ba;
     --white: #faf8f5;
   }
 
@@ -68,10 +69,10 @@
   }
   nav.on-dark .nav-logo,
   nav.on-dark .nav-links a:hover { color: var(--bg); }
-  nav.on-dark .nav-links a { color: rgba(245,242,238,0.45); }
-  nav.on-dark .lang-toggle { border-color: rgba(255,255,255,0.2); color: rgba(245,242,238,0.5); }
+  nav.on-dark .nav-links a { color: rgba(245,242,238,0.75); }
+  nav.on-dark .lang-toggle { border-color: rgba(255,255,255,0.2); color: rgba(245,242,238,0.80); }
   nav.on-dark .lang-toggle:hover,
-  nav.on-dark .lang-toggle.active { border-color: var(--accent); color: var(--accent); }
+  nav.on-dark .lang-toggle.active { border-color: var(--accent-on-dark); color: var(--accent-on-dark); }
 
   .nav-left { display: flex; align-items: center; gap: 40px; }
 
@@ -90,7 +91,7 @@
     list-style: none;
   }
   .nav-links a {
-    font-size: 0.62rem;
+    font-size: 0.9rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: var(--muted);
@@ -105,7 +106,7 @@
     gap: 4px;
   }
   .lang-toggle {
-    font-size: 0.58rem;
+    font-size: 0.70rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     padding: 5px 10px;
@@ -150,7 +151,7 @@
     animation: slideUp 1s 0.4s both;
   }
   .hero-tag {
-    font-size: 0.62rem;
+    font-size: 0.9rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--accent);
@@ -175,7 +176,7 @@
   }
   h1 em { font-style: italic; color: var(--muted); }
   .hero-desc {
-    font-size: 0.75rem;
+    font-size: 0.9rem;
     line-height: 1.8;
     color: var(--muted);
     max-width: 340px;
@@ -187,7 +188,7 @@
     gap: 16px;
     text-decoration: none;
     color: var(--ink);
-    font-size: 0.65rem;
+    font-size: 0.78rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
     border-bottom: 1px solid var(--ink);
@@ -215,7 +216,7 @@
     margin-bottom: 6px;
   }
   .stat-label {
-    font-size: 0.58rem;
+    font-size: 0.70rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: var(--muted);
@@ -236,7 +237,7 @@
     animation: scrollPulse 2s infinite;
   }
   .scroll-text {
-    font-size: 0.55rem;
+    font-size: 0.68rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--muted);
@@ -251,7 +252,7 @@
     padding: 0 56px;
     margin: 20px 0;
     color: var(--muted);
-    font-size: 0.6rem;
+    font-size: 0.86rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
   }
@@ -269,7 +270,7 @@
     align-items: start;
   }
   .section-label {
-    font-size: 0.6rem;
+    font-size: 0.86rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--accent);
@@ -285,7 +286,7 @@
     margin-bottom: 32px;
   }
   .about-text p {
-    font-size: 0.75rem;
+    font-size: 0.9rem;
     line-height: 1.9;
     color: var(--muted);
     margin-bottom: 20px;
@@ -305,7 +306,7 @@
     padding: 10px 18px;
     border: 1px solid var(--line);
     background: var(--white);
-    font-size: 0.62rem;
+    font-size: 0.9rem;
     letter-spacing: 0.06em;
     color: var(--ink);
     transition: border-color 0.25s, color 0.25s, transform 0.25s, box-shadow 0.25s;
@@ -347,7 +348,7 @@
     line-height: 1;
   }
   .projects-header p {
-    font-size: 0.65rem;
+    font-size: 0.78rem;
     color: var(--muted);
     max-width: 220px;
     text-align: right;
@@ -385,7 +386,7 @@
   }
   .project-item:hover .project-info h3 { color: var(--accent); }
   .project-info p {
-    font-size: 0.62rem;
+    font-size: 0.9rem;
     color: var(--muted);
     letter-spacing: 0.05em;
   }
@@ -396,7 +397,7 @@
     justify-content: flex-end;
   }
   .tag {
-    font-size: 0.55rem;
+    font-size: 0.68rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
     border: 1px solid var(--line);
@@ -434,7 +435,7 @@
     background: var(--ink);
     color: var(--bg);
   }
-  #experience .section-label { color: var(--accent); }
+  #experience .section-label { color: var(--accent-on-dark); }
   .exp-layout {
     display: grid;
     grid-template-columns: 200px 1fr;
@@ -465,29 +466,29 @@
     margin-bottom: 6px;
   }
   .exp-place {
-    font-size: 0.62rem;
-    color: var(--accent);
+    font-size: 0.9rem;
+    color: var(--accent-on-dark);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     margin-bottom: 12px;
   }
   .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 4px; }
   .exp-bullets li {
-    font-size: 0.65rem;
-    color: rgba(245,242,238,0.5);
+    font-size: 0.78rem;
+    color: rgba(245,242,238,0.80);
     padding-left: 16px;
     position: relative;
   }
   .exp-bullets li::before {
     content: '—';
     position: absolute; left: 0;
-    color: var(--accent);
+    color: var(--accent-on-dark);
   }
   .exp-year {
     font-family: 'Cormorant Garamond', serif;
     font-size: 1rem;
     font-style: italic;
-    color: rgba(245,242,238,0.3);
+    color: rgba(245,242,238,0.60);
     white-space: nowrap;
   }
 
@@ -504,10 +505,10 @@
     border: 1px solid rgba(255,255,255,0.08);
   }
   .edu-label {
-    font-size: 0.58rem;
+    font-size: 0.70rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--accent-on-dark);
     margin-bottom: 20px;
   }
   .edu-title {
@@ -518,7 +519,7 @@
     line-height: 1.3;
     margin-bottom: 8px;
   }
-  .edu-place { font-size: 0.65rem; color: rgba(245,242,238,0.4); }
+  .edu-place { font-size: 0.78rem; color: rgba(245,242,238,0.70); }
   .lang-card {
     background: rgba(255,255,255,0.04);
     padding: 48px 40px;
@@ -536,11 +537,11 @@
     color: var(--bg);
   }
   .lang-level {
-    font-size: 0.6rem;
+    font-size: 0.86rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: var(--accent);
-    border: 1px solid rgba(201,169,110,0.3);
+    color: var(--accent-on-dark);
+    border: 1px solid rgba(212,171,90,0.4);
     padding: 4px 12px;
   }
 
@@ -566,7 +567,7 @@
   }
   .contact-content { position: relative; z-index: 1; }
   .contact-tag {
-    font-size: 0.6rem;
+    font-size: 0.86rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--accent);
@@ -586,7 +587,7 @@
   }
   #contact h2 em { font-style: italic; color: var(--muted); }
   .contact-sub {
-    font-size: 0.7rem;
+    font-size: 0.84rem;
     color: var(--muted);
     margin-bottom: 60px;
     line-height: 1.8;
@@ -608,13 +609,13 @@
   }
   .contact-link:hover { color: var(--accent); }
   .contact-link-label {
-    font-size: 0.55rem;
+    font-size: 0.68rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--muted);
   }
   .contact-link-value {
-    font-size: 0.72rem;
+    font-size: 0.86rem;
     border-bottom: 1px solid var(--line);
     padding-bottom: 2px;
     transition: border-color 0.2s;
@@ -634,7 +635,7 @@
     font-size: 0.9rem;
     font-style: italic;
   }
-  .footer-copy { font-size: 0.58rem; color: var(--muted); letter-spacing: 0.1em; }
+  .footer-copy { font-size: 0.70rem; color: var(--muted); letter-spacing: 0.1em; }
 
   /* Animations */
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -662,7 +663,7 @@
     }
     .nav-left { gap: 0; flex-direction: column; align-items: flex-start; gap: 12px; }
     .nav-links { gap: 16px; flex-wrap: wrap; }
-    .nav-links a { font-size: 0.58rem; }
+    .nav-links a { font-size: 0.70rem; }
     .lang-switcher { margin-left: auto; }
 
     #hero { grid-template-columns: 1fr; padding: 110px 24px 60px; min-height: auto; }
@@ -676,7 +677,7 @@
     #about { grid-template-columns: 1fr; padding: 60px 24px; gap: 40px; }
     .section-label { writing-mode: horizontal-tb; transform: none; }
     .skills-orbit { gap: 8px; }
-    .skill-pill { font-size: 0.58rem; padding: 8px 14px; }
+    .skill-pill { font-size: 0.70rem; padding: 8px 14px; }
 
     #projects { padding: 60px 24px; }
     .projects-header { flex-direction: column; gap: 16px; align-items: flex-start; }
