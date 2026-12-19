@@ -3,1128 +3,535 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Joana Martins — Designer & Developer</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<title>Joana Martins · Front-end & UI/UX</title>
+<meta name="description" content="Portefólio de Joana Martins, front-end developer e UI/UX designer em Barcelos, Portugal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f5f2ee;
-    --ink: #1a1714;
-    --muted: #524e4b;
-    --accent: #7a5a1a;
-    --accent-on-dark: #d4ab5a;
-    --line: #c8c2ba;
-    --white: #faf8f5;
+    --bg: #f3f0ea;
+    --paper: #fbfaf7;
+    --ink: #171614;
+    --muted: #5d5a55;
+    --line: #dcd6cc;
+    --accent: #d2492a;
+    --radius: 14px;
+    --pad: clamp(20px, 5vw, 64px);
+    --max: 1180px;
+    --display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --body: 'Instrument Sans', system-ui, sans-serif;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
   body {
     background: var(--bg);
     color: var(--ink);
-    font-family: 'DM Mono', monospace;
-    font-weight: 300;
-    overflow-x: hidden;
-    cursor: none;
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
 
-  /* Cursor */
-  .cursor {
-    width: 8px; height: 8px;
-    background: var(--ink);
-    border-radius: 50%;
-    position: fixed;
-    pointer-events: none;
-    z-index: 9999;
-    transition: transform 0.15s ease, background 0.2s;
-    transform: translate(-50%, -50%);
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s;
   }
-  .cursor-ring {
-    width: 32px; height: 32px;
-    border: 1px solid var(--ink);
-    border-radius: 50%;
-    position: fixed;
-    pointer-events: none;
-    z-index: 9998;
-    transition: transform 0.35s ease, width 0.3s, height 0.3s, border-color 0.3s;
-    transform: translate(-50%, -50%);
+  header.scrolled { border-bottom-color: var(--line); }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; gap: 16px;
   }
-
-  /* Nav */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 24px 56px;
-    background: var(--bg);
-    border-bottom: 1px solid var(--line);
-    transition: background 0.4s, border-color 0.4s;
+  .logo {
+    font-family: var(--display); font-weight: 600; font-size: 1.05rem;
+    text-decoration: none; letter-spacing: -0.01em;
   }
-  nav.on-dark {
-    background: var(--ink);
-    border-bottom-color: rgba(255,255,255,0.08);
-  }
-  nav.on-dark .nav-logo,
-  nav.on-dark .nav-links a:hover { color: var(--bg); }
-  nav.on-dark .nav-links a { color: rgba(245,242,238,0.75); }
-  nav.on-dark .lang-toggle { border-color: rgba(255,255,255,0.2); color: rgba(245,242,238,0.80); }
-  nav.on-dark .lang-toggle:hover,
-  nav.on-dark .lang-toggle.active { border-color: var(--accent-on-dark); color: var(--accent-on-dark); }
-
-  .nav-left { display: flex; align-items: center; gap: 40px; }
-
-  .nav-logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.1rem;
-    letter-spacing: 0.08em;
-    color: var(--ink);
-    text-decoration: none;
-    transition: color 0.4s;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 32px;
-    list-style: none;
-  }
-  .nav-links a {
-    font-size: 0.9rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.3s;
-  }
+  .nav { display: flex; align-items: center; gap: 28px; }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: .95rem; color: var(--muted); }
   .nav-links a:hover { color: var(--ink); }
-
-  /* Lang toggle */
-  .lang-switcher {
-    display: flex;
-    gap: 4px;
+  .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
+  .lang button {
+    font: inherit; font-size: .8rem; font-weight: 500;
+    border: 0; background: none; color: var(--muted);
+    padding: 4px 10px; border-radius: 999px; cursor: pointer;
+    min-height: 30px;
   }
-  .lang-toggle {
-    font-size: 0.70rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 5px 10px;
-    border: 1px solid var(--line);
-    background: none;
-    color: var(--muted);
-    cursor: pointer;
-    transition: border-color 0.25s, color 0.25s;
-    font-family: 'DM Mono', monospace;
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .menu-btn {
+    display: none;
+    font: inherit; font-size: .95rem; font-weight: 500;
+    background: none; border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 14px; min-height: 40px; cursor: pointer; color: var(--ink);
   }
-  .lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
-  .lang-toggle.active { border-color: var(--accent); color: var(--accent); }
 
   /* Hero */
-  #hero {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: end;
-    padding: 120px 56px 80px;
-    position: relative;
-    overflow: hidden;
+  .hero { padding-top: clamp(56px, 10vw, 120px); padding-bottom: clamp(48px, 8vw, 96px); }
+  .status {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: .9rem; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 14px; margin-bottom: 28px; background: var(--paper);
   }
-  .hero-bg-text {
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(100px, 18vw, 240px);
-    font-weight: 300;
-    color: transparent;
-    -webkit-text-stroke: 1px var(--line);
-    letter-spacing: -0.04em;
-    white-space: nowrap;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0;
-    animation: fadeIn 1.2s 0.2s forwards;
+  .status::before {
+    content: ''; width: 8px; height: 8px; border-radius: 50%;
+    background: #2f9e5b; box-shadow: 0 0 0 3px rgba(47,158,91,.18);
   }
-  .hero-left {
-    position: relative; z-index: 1;
-    animation: slideUp 1s 0.4s both;
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(2.6rem, 7.5vw, 5.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    max-width: 14ch;
   }
-  .hero-tag {
-    font-size: 0.9rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 24px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  .hero h1 .hl { color: var(--accent); }
+  .hero p.lead {
+    margin-top: 28px; max-width: 56ch;
+    font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--muted);
   }
-  .hero-tag::before {
-    content: '';
-    display: block;
-    width: 32px; height: 1px;
-    background: var(--accent);
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 0 22px; border-radius: 999px;
+    font-weight: 500; text-decoration: none; font-size: 1rem;
+    border: 1px solid var(--ink); transition: background .15s, color .15s;
   }
-  h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(52px, 7vw, 96px);
-    font-weight: 300;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    margin-bottom: 32px;
-  }
-  h1 em { font-style: italic; color: var(--muted); }
-  .hero-desc {
-    font-size: 0.9rem;
-    line-height: 1.8;
-    color: var(--muted);
-    max-width: 340px;
-    margin-bottom: 48px;
-  }
-  .hero-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 16px;
-    text-decoration: none;
-    color: var(--ink);
-    font-size: 0.78rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    border-bottom: 1px solid var(--ink);
-    padding-bottom: 4px;
-    transition: gap 0.3s;
-  }
-  .hero-cta:hover { gap: 24px; }
-  .hero-right {
-    position: relative; z-index: 1;
-    text-align: right;
-    animation: slideUp 1s 0.6s both;
-  }
-  .hero-stats {
-    display: flex;
-    justify-content: flex-end;
-    gap: 48px;
-  }
-  .stat-item { text-align: center; }
-  .stat-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2.8rem;
-    font-weight: 300;
-    display: block;
-    line-height: 1;
-    margin-bottom: 6px;
-  }
-  .stat-label {
-    font-size: 0.70rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .scroll-indicator {
-    position: absolute;
-    bottom: 80px; right: 56px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    z-index: 1;
-    animation: fadeIn 1.5s 1.2s both;
-  }
-  .scroll-line {
-    width: 1px; height: 60px;
-    background: linear-gradient(to bottom, var(--ink), transparent);
-    animation: scrollPulse 2s infinite;
-  }
-  .scroll-text {
-    font-size: 0.68rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--muted);
-    writing-mode: vertical-rl;
-  }
+  .btn.primary { background: var(--ink); color: var(--bg); }
+  .btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+  .btn.ghost:hover { background: var(--ink); color: var(--bg); }
 
-  /* Divider */
-  .divider {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    padding: 0 56px;
-    margin: 20px 0;
-    color: var(--muted);
-    font-size: 0.86rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+  /* Sections */
+  section { padding: clamp(56px, 9vw, 110px) 0; }
+  .section-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 24px; flex-wrap: wrap; margin-bottom: clamp(28px, 5vw, 48px);
   }
-  .divider::before, .divider::after {
-    content: ''; flex: 1;
-    height: 1px; background: var(--line);
+  h2 {
+    font-family: var(--display); font-weight: 600;
+    font-size: clamp(1.9rem, 4.2vw, 3rem);
+    letter-spacing: -0.03em; line-height: 1.05;
   }
-
-  /* About */
-  #about {
-    padding: 120px 56px;
-    display: grid;
-    grid-template-columns: 200px 1fr 1fr;
-    gap: 80px;
-    align-items: start;
-  }
-  .section-label {
-    font-size: 0.86rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent);
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-    height: fit-content;
-  }
-  .about-text h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(32px, 4vw, 52px);
-    font-weight: 300;
-    line-height: 1.2;
-    margin-bottom: 32px;
-  }
-  .about-text p {
-    font-size: 0.9rem;
-    line-height: 1.9;
-    color: var(--muted);
-    margin-bottom: 20px;
-  }
-
-  /* Skills pills */
-  .skills-orbit {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-content: start;
-  }
-  .skill-pill {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 18px;
-    border: 1px solid var(--line);
-    background: var(--white);
-    font-size: 0.9rem;
-    letter-spacing: 0.06em;
-    color: var(--ink);
-    transition: border-color 0.25s, color 0.25s, transform 0.25s, box-shadow 0.25s;
-    cursor: default;
-    white-space: nowrap;
-  }
-  .skill-pill:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    transform: translateY(-3px);
-    box-shadow: 0 6px 20px rgba(201,169,110,0.15);
-  }
-  .skill-pill.primary { border-color: var(--accent); }
-  .pill-dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--line);
-    flex-shrink: 0;
-    transition: background 0.25s;
-  }
-  .skill-pill.primary .pill-dot { background: var(--accent); }
-  .skill-pill:hover .pill-dot { background: var(--accent); }
+  .section-head p { color: var(--muted); max-width: 42ch; }
 
   /* Projects */
-  #projects {
-    padding: 120px 56px;
-    background: var(--white);
-  }
-  .projects-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 80px;
-  }
-  .projects-header h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(40px, 5vw, 72px);
-    font-weight: 300;
-    line-height: 1;
-  }
-  .projects-header p {
-    font-size: 0.78rem;
-    color: var(--muted);
-    max-width: 220px;
-    text-align: right;
-    line-height: 1.8;
-  }
-  .project-list {
-    display: flex;
-    flex-direction: column;
-  }
-  .project-item {
+  #projetos { border-top: 1px solid var(--line); }
+  .grid {
     display: grid;
-    grid-template-columns: 80px 1fr auto 200px;
-    gap: 40px;
-    align-items: center;
-    padding: 36px 0;
-    border-top: 1px solid var(--line);
-    color: var(--ink);
-    transition: padding-left 0.4s;
-    cursor: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 2.5vw, 28px);
   }
-  .project-item:last-child { border-bottom: 1px solid var(--line); }
-  .project-item:hover { padding-left: 20px; }
-  .project-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.1rem;
-    font-style: italic;
-    color: var(--muted);
-  }
-  .project-info h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.8rem;
-    font-weight: 300;
-    margin-bottom: 6px;
-    transition: color 0.2s;
-  }
-  .project-item:hover .project-info h3 { color: var(--accent); }
-  .project-info p {
-    font-size: 0.9rem;
-    color: var(--muted);
-    letter-spacing: 0.05em;
-  }
-  .project-tags {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-  }
-  .tag {
-    font-size: 0.68rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
+  .card {
+    background: var(--paper);
     border: 1px solid var(--line);
-    padding: 4px 12px;
-    color: var(--muted);
-    transition: border-color 0.2s, color 0.2s;
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex; flex-direction: column;
   }
-  .project-item:hover .tag { border-color: var(--accent); color: var(--accent); }
-
-  /* Image frames */
-  .img-frame {
-    border: 1px dashed var(--line);
-    background: var(--bg);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    color: var(--line);
-    transition: border-color 0.3s, color 0.3s;
+  .card-media {
+    aspect-ratio: 4 / 3;
+    background: #ebe6dd;
+    display: flex; align-items: center; justify-content: center;
+    padding: clamp(16px, 4vw, 36px);
+    position: relative;
     overflow: hidden;
   }
-  .img-frame:hover { border-color: var(--accent); color: var(--accent); }
-  .img-frame .frame-icon { font-size: 1rem; line-height: 1; }
-  .img-frame .frame-label {
-    font-size: 0.52rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
+  .card-media img {
+    position: absolute; inset: clamp(16px, 4vw, 36px);
+    width: calc(100% - 2 * clamp(16px, 4vw, 36px)); height: calc(100% - 2 * clamp(16px, 4vw, 36px));
+    object-fit: contain;
+    transition: transform .4s ease;
   }
-  .project-img-frame { width: 200px; height: 120px; }
+  .card:hover .card-media img { transform: scale(1.03); }
+  .card-body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .card-meta { font-size: .82rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 500; }
+  .card h3 {
+    font-family: var(--display); font-weight: 600;
+    font-size: clamp(1.3rem, 2.2vw, 1.55rem); letter-spacing: -0.02em; line-height: 1.15;
+  }
+  .card p { color: var(--muted); font-size: .98rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; list-style: none; }
+  .tags li {
+    font-size: .8rem; padding: 3px 10px; border-radius: 999px;
+    background: var(--bg); border: 1px solid var(--line); color: var(--muted);
+  }
+
+  .card.featured { grid-column: 1 / -1; flex-direction: row; }
+  .card.featured .card-media { flex: 1.2; aspect-ratio: auto; min-height: 340px; }
+  .card.featured .card-body { flex: 1; padding: clamp(24px, 4vw, 44px); justify-content: center; }
+  .badge {
+    position: absolute; top: 16px; left: 16px;
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--ink); color: var(--bg);
+    font-size: .8rem; font-weight: 500; padding: 5px 12px; border-radius: 999px;
+  }
+  .note { font-size: .9rem; color: var(--muted); border-left: 2px solid var(--accent); padding-left: 12px; }
+
+  /* About */
+  #sobre { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .about {
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 80px);
+  }
+  .about-text p { color: var(--muted); margin-top: 18px; max-width: 58ch; }
+  .about-text p:first-of-type { margin-top: 24px; }
+  .skills { display: grid; gap: 28px; align-content: start; }
+  .skills h3 { font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 500; margin-bottom: 10px; }
+  .skills ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .skills li {
+    font-size: .95rem; padding: 6px 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--bg);
+  }
 
   /* Experience */
-  #experience {
-    padding: 120px 56px;
-    background: var(--ink);
-    color: var(--bg);
+  .timeline { list-style: none; border-top: 1px solid var(--line); }
+  .timeline > li {
+    display: grid; grid-template-columns: 140px 1fr; gap: 24px;
+    padding: 28px 0; border-bottom: 1px solid var(--line);
   }
-  #experience .section-label { color: var(--accent-on-dark); }
-  .exp-layout {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: 80px;
-  }
-  .exp-header h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(32px, 4vw, 56px);
-    font-weight: 300;
-    line-height: 1.1;
-    color: var(--bg);
-    margin-bottom: 32px;
-  }
-  .exp-list { display: flex; flex-direction: column; }
-  .exp-item {
-    padding: 36px 0;
-    border-top: 1px solid rgba(255,255,255,0.1);
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 40px;
-  }
-  .exp-item:last-child { border-bottom: 1px solid rgba(255,255,255,0.1); }
-  .exp-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.5rem;
-    font-weight: 300;
-    color: var(--bg);
-    margin-bottom: 6px;
-  }
-  .exp-place {
-    font-size: 0.9rem;
-    color: var(--accent-on-dark);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 4px; }
-  .exp-bullets li {
-    font-size: 0.78rem;
-    color: rgba(245,242,238,0.80);
-    padding-left: 16px;
-    position: relative;
-  }
-  .exp-bullets li::before {
-    content: '—';
-    position: absolute; left: 0;
-    color: var(--accent-on-dark);
-  }
-  .exp-year {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1rem;
-    font-style: italic;
-    color: rgba(245,242,238,0.60);
-    white-space: nowrap;
-  }
-
-  /* Education */
-  #education {
-    padding: 80px 56px;
-    background: var(--ink);
-    border-top: 1px solid rgba(255,255,255,0.08);
-  }
-  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
-  .edu-card {
-    background: rgba(255,255,255,0.04);
-    padding: 48px 40px;
-    border: 1px solid rgba(255,255,255,0.08);
-  }
-  .edu-label {
-    font-size: 0.70rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent-on-dark);
-    margin-bottom: 20px;
-  }
-  .edu-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.5rem;
-    font-weight: 300;
-    color: var(--bg);
-    line-height: 1.3;
-    margin-bottom: 8px;
-  }
-  .edu-place { font-size: 0.78rem; color: rgba(245,242,238,0.70); }
-  .lang-card {
-    background: rgba(255,255,255,0.04);
-    padding: 48px 40px;
-    border: 1px solid rgba(255,255,255,0.08);
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    justify-content: center;
-  }
-  .lang-item { display: flex; justify-content: space-between; align-items: center; }
-  .lang-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.3rem;
-    font-weight: 300;
-    color: var(--bg);
-  }
-  .lang-level {
-    font-size: 0.86rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--accent-on-dark);
-    border: 1px solid rgba(212,171,90,0.4);
-    padding: 4px 12px;
-  }
+  .when { color: var(--muted); font-size: .95rem; }
+  .role { font-family: var(--display); font-weight: 600; font-size: 1.3rem; letter-spacing: -0.015em; }
+  .where { color: var(--muted); margin-bottom: 8px; }
+  .role-desc { max-width: 62ch; }
+  .extra { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.5vw, 28px); margin-top: clamp(32px, 5vw, 56px); }
+  .box { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; background: var(--paper); }
+  .box h3 { font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 500; margin-bottom: 12px; }
+  .box strong { font-family: var(--display); font-weight: 600; font-size: 1.15rem; display: block; line-height: 1.3; }
+  .box span { color: var(--muted); }
+  .langs { list-style: none; display: grid; gap: 8px; }
+  .langs li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--line); padding-bottom: 8px; }
+  .langs li:last-child { border-bottom: 0; padding-bottom: 0; }
 
   /* Contact */
-  #contact {
-    padding: 120px 56px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
+  #contacto { background: var(--ink); color: var(--bg); }
+  #contacto h2 { font-size: clamp(2.2rem, 6vw, 4.4rem); max-width: 16ch; }
+  #contacto p { color: rgba(243,240,234,.72); margin-top: 18px; max-width: 52ch; }
+  .mail {
+    display: inline-block; margin-top: 32px;
+    font-family: var(--display); font-weight: 500;
+    font-size: clamp(1.2rem, 4.2vw, 2.2rem); letter-spacing: -0.02em;
+    text-decoration: none; border-bottom: 2px solid var(--accent);
+    overflow-wrap: anywhere;
   }
-  .contact-bg {
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(80px, 16vw, 200px);
-    font-weight: 300;
-    color: transparent;
-    -webkit-text-stroke: 1px var(--line);
-    pointer-events: none;
-    white-space: nowrap;
-    opacity: 0.5;
+  .mail:hover { color: #f0a48f; }
+  .socials { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; list-style: none; }
+  .socials a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px;
+    border: 1px solid rgba(243,240,234,.25); border-radius: 999px; text-decoration: none;
   }
-  .contact-content { position: relative; z-index: 1; }
-  .contact-tag {
-    font-size: 0.86rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-  }
-  .contact-tag::before, .contact-tag::after { content: '·'; }
-  #contact h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(40px, 6vw, 88px);
-    font-weight: 300;
-    line-height: 1;
-    margin-bottom: 16px;
-  }
-  #contact h2 em { font-style: italic; color: var(--muted); }
-  .contact-sub {
-    font-size: 0.84rem;
-    color: var(--muted);
-    margin-bottom: 60px;
-    line-height: 1.8;
-  }
-  .contact-links {
-    display: flex;
-    justify-content: center;
-    gap: 48px;
-    flex-wrap: wrap;
-  }
-  .contact-link {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    color: var(--ink);
-    transition: color 0.2s;
-  }
-  .contact-link:hover { color: var(--accent); }
-  .contact-link-label {
-    font-size: 0.68rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .contact-link-value {
-    font-size: 0.86rem;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 2px;
-    transition: border-color 0.2s;
-  }
-  .contact-link:hover .contact-link-value { border-color: var(--accent); }
+  .socials a:hover { border-color: var(--bg); }
+  footer { background: var(--ink); color: rgba(243,240,234,.55); font-size: .9rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 24px; padding-bottom: 32px; border-top: 1px solid rgba(243,240,234,.12); }
 
-  /* Footer */
-  footer {
-    padding: 32px 56px;
-    border-top: 1px solid var(--line);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .footer-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 0.9rem;
-    font-style: italic;
-  }
-  .footer-copy { font-size: 0.70rem; color: var(--muted); letter-spacing: 0.1em; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
-  /* Animations */
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes slideUp {
-    from { opacity: 0; transform: translateY(32px); }
-    to { opacity: 1; transform: translateY(0); }
+  /* Reveal (only when JS runs and the user allows motion) */
+  .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .card:hover .card-media img { transform: none; }
   }
-  @keyframes scrollPulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
+
+  /* Tablet */
+  @media (max-width: 900px) {
+    .card.featured { flex-direction: column; }
+    .card.featured .card-media { min-height: 0; aspect-ratio: 4 / 3; }
+    .about { grid-template-columns: 1fr; }
   }
-  .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-  }
-  .reveal.visible { opacity: 1; transform: none; }
 
   /* Mobile */
-  @media (max-width: 900px) {
-    nav {
-      padding: 16px 20px;
-      flex-wrap: wrap;
-      gap: 12px;
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+    .menu-btn { display: inline-flex; align-items: center; }
+    .nav {
+      position: absolute; top: 64px; left: 0; right: 0;
+      flex-direction: column; align-items: stretch; gap: 0;
+      background: var(--bg); border-bottom: 1px solid var(--line);
+      padding: 8px var(--pad) 20px;
+      display: none;
     }
-    .nav-left { gap: 0; flex-direction: column; align-items: flex-start; gap: 12px; }
-    .nav-links { gap: 16px; flex-wrap: wrap; }
-    .nav-links a { font-size: 0.70rem; }
-    .lang-switcher { margin-left: auto; }
-
-    #hero { grid-template-columns: 1fr; padding: 110px 24px 60px; min-height: auto; }
-    .hero-right { display: none; }
-    .hero-bg-text, .scroll-indicator { display: none; }
-    h1 { font-size: clamp(44px, 12vw, 72px); }
-    .hero-desc { max-width: 100%; }
-
-    .divider { padding: 0 24px; }
-
-    #about { grid-template-columns: 1fr; padding: 60px 24px; gap: 40px; }
-    .section-label { writing-mode: horizontal-tb; transform: none; }
-    .skills-orbit { gap: 8px; }
-    .skill-pill { font-size: 0.70rem; padding: 8px 14px; }
-
-    #projects { padding: 60px 24px; }
-    .projects-header { flex-direction: column; gap: 16px; align-items: flex-start; }
-    .projects-header p { text-align: left; max-width: 100%; }
-    .project-item {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding: 28px 0;
+    .nav.open { display: flex; }
+    .nav-links { flex-direction: column; gap: 0; }
+    .nav-links a {
+      display: block; padding: 14px 0; font-size: 1.15rem; color: var(--ink);
+      border-bottom: 1px solid var(--line);
     }
-    .project-num { font-size: 0.9rem; }
-    .project-info h3 { font-size: 1.4rem; }
-    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-start; }
-    .project-img-frame { width: 100%; height: 150px; }
+    .lang { align-self: flex-start; margin-top: 16px; }
+    .lang button { min-height: 40px; padding: 4px 16px; }
 
-    .exp-layout { grid-template-columns: 1fr; gap: 32px; }
-    #experience { padding: 60px 24px; }
-    #education { padding: 40px 24px; }
-    .edu-grid { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr; }
+    .card-body { padding: 20px; }
+    .hero-actions .btn { flex: 1 1 auto; }
 
-    #contact { padding: 60px 24px; }
-    .contact-links { gap: 28px; }
-    .contact-bg { display: none; }
-
-    footer { padding: 24px; flex-direction: column; gap: 10px; text-align: center; }
+    .timeline > li { grid-template-columns: 1fr; gap: 6px; padding: 22px 0; }
+    .extra { grid-template-columns: 1fr; }
   }
-
-  .img-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;  /* imagem toda visível */
-  object-position: center;
-}
 </style>
 </head>
 <body>
 
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+<header id="top">
+  <div class="wrap header-inner">
+    <a href="#top" class="logo">Joana Martins</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" data-pt="Menu" data-en="Menu">Menu</button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <ul class="nav-links">
+        <li><a href="#projetos" data-pt="Projetos" data-en="Work">Projetos</a></li>
+        <li><a href="#sobre" data-pt="Sobre" data-en="About">Sobre</a></li>
+        <li><a href="#experiencia" data-pt="Percurso" data-en="Experience">Percurso</a></li>
+        <li><a href="#contacto" data-pt="Contacto" data-en="Contact">Contacto</a></li>
+      </ul>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
 
-<nav>
-  <div class="nav-left">
-    <a href="#hero" class="nav-logo">JM</a>
-    <ul class="nav-links">
-      <li><a href="#about" data-pt="Sobre" data-en="About">Sobre</a></li>
-      <li><a href="#projects" data-pt="Projetos" data-en="Projects">Projetos</a></li>
-      <li><a href="#experience" data-pt="Experiência" data-en="Experience">Experiência</a></li>
-      <li><a href="#contact" data-pt="Contacto" data-en="Contact">Contacto</a></li>
-    </ul>
-  </div>
-  <div class="lang-switcher">
-    <button class="lang-toggle active" id="btnPT" onclick="setLang('pt')">PT</button>
-    <button class="lang-toggle" id="btnEN" onclick="setLang('en')">EN</button>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-bg-text">JM</div>
-  <div class="hero-left">
-    <div class="hero-tag">Designer & Developer</div>
-    <h1>Joana<br><em>Martins</em></h1>
-    <p class="hero-desc" data-pt="Designer e desenvolvedora apaixonada por criar experiências digitais intuitivas onde design e código se encontram." data-en="Designer and developer passionate about crafting intuitive digital experiences where design and code meet.">
-      Designer e desenvolvedora apaixonada por criar experiências digitais intuitivas onde design e código se encontram.
-    </p>
-    <a href="#contact" class="hero-cta" data-pt="Entrar em contacto →" data-en="Get in touch →">Entrar em contacto →</a>
-  </div>
-  <div class="hero-right">
-    <div class="hero-stats">
-      <div class="stat-item">
-        <span class="stat-num">6</span>
-        <span class="stat-label" data-pt="Projetos" data-en="Projects">Projetos</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-num">B2</span>
-        <span class="stat-label" data-pt="Inglês" data-en="English">Inglês</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-num">21</span>
-        <span class="stat-label" data-pt="Anos" data-en="Years old">Anos</span>
-      </div>
+<main>
+  <!-- HERO -->
+  <div class="wrap hero">
+    <div class="status" data-pt="Disponível para trabalhar · Barcelos, PT" data-en="Open to work · Barcelos, PT">Disponível para trabalhar · Barcelos, PT</div>
+    <h1 data-pt="Desenho no Figma, <span class='hl'>construo em código.</span>" data-en="I design in Figma, <span class='hl'>then build it in code.</span>">Desenho no Figma, <span class="hl">construo em código.</span></h1>
+    <p class="lead" data-pt="Sou a Joana, front-end developer e UI/UX designer. Gosto de pegar numa ideia, perceber quem a vai usar e levá-la até uma interface que funciona de verdade, na web ou no telemóvel." data-en="I'm Joana, a front-end developer and UI/UX designer. I like taking an idea, understanding who will use it, and carrying it all the way to an interface that actually works, on the web or on a phone.">Sou a Joana, front-end developer e UI/UX designer. Gosto de pegar numa ideia, perceber quem a vai usar e levá-la até uma interface que funciona de verdade, na web ou no telemóvel.</p>
+    <div class="hero-actions">
+      <a href="#projetos" class="btn primary" data-pt="Ver projetos" data-en="See my work">Ver projetos</a>
+      <a href="mailto:joanamartinsdev@gmail.com" class="btn ghost" data-pt="Enviar email" data-en="Send an email">Enviar email</a>
     </div>
   </div>
-  <div class="scroll-indicator">
-    <div class="scroll-line"></div>
-    <span class="scroll-text">scroll</span>
-  </div>
-</section>
 
-<div class="divider" data-pt="Barcelos, Braga — Portugal" data-en="Barcelos, Braga — Portugal">Barcelos, Braga — Portugal</div>
+  <!-- PROJECTS -->
+  <section id="projetos">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-pt="Projetos" data-en="Work">Projetos</h2>
+        <p data-pt="Um projeto profissional e alguns trabalhos académicos e pessoais, do design ao código." data-en="One professional project plus academic and personal work, from design to code.">Um projeto profissional e alguns trabalhos académicos e pessoais, do design ao código.</p>
+      </div>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-label" data-pt="Sobre mim" data-en="About me">Sobre mim</div>
+      <div class="grid">
+        <!-- F3M: kept deliberately vague (confidential) -->
+        <article class="card featured reveal">
+          <div class="card-media">
+            <span class="badge" data-pt="Confidencial" data-en="Confidential">Confidencial</span>
+            <img src="assets/f3m-confidencial.png" alt="" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-meta" data-pt="Estágio · F3M · 2025" data-en="Internship · F3M · 2025">Estágio · F3M · 2025</div>
+            <h3 data-pt="App mobile para clientes" data-en="Mobile app for clients">App mobile para clientes</h3>
+            <p data-pt="Durante o estágio na F3M desenhei e desenvolvi, com a equipa de produto, uma app mobile em React Native usada pelos clientes da empresa. Trabalhei do protótipo no Figma até à implementação." data-en="During my internship at F3M I designed and built, together with the product team, a React Native mobile app used by the company's clients. I worked on it from the Figma prototype to the implementation.">Durante o estágio na F3M desenhei e desenvolvi, com a equipa de produto, uma app mobile em React Native usada pelos clientes da empresa. Trabalhei do protótipo no Figma até à implementação.</p>
+            <p class="note" data-pt="Por ser um produto interno, não posso mostrar ecrãs nem detalhes. Falo com gosto sobre o processo numa conversa." data-en="As it's an internal product I can't share screens or details, but I'm happy to talk through the process in person.">Por ser um produto interno, não posso mostrar ecrãs nem detalhes. Falo com gosto sobre o processo numa conversa.</p>
+            <ul class="tags"><li>React Native</li><li>Figma</li><li>UI/UX</li></ul>
+          </div>
+        </article>
 
-  <div class="about-text reveal">
-    <h2 data-pt="Design que<br><em>resolve</em><br>problemas." data-en="Design that<br><em>solves</em><br>problems.">Design que<br><em>resolve</em><br>problemas.</h2>
-    <p data-pt="Combino criatividade e lógica para transformar ideias em designs funcionais e centrados no utilizador, onde a estética se equilibra com a usabilidade." data-en="I combine creativity and logic to transform ideas into functional, user-centered designs where aesthetics and usability go hand in hand.">
-      Combino criatividade e lógica para transformar ideias em designs funcionais e centrados no utilizador, onde a estética se equilibra com a usabilidade.
-    </p>
-    <p data-pt="Com experiência em desenvolvimento mobile com React Native e web com Vue.js, procuro oportunidades onde possa aplicar e continuar a crescer nas duas vertentes — design e código." data-en="With experience in mobile development with React Native and web development with Vue.js, I'm looking for opportunities to grow in both areas — design and code.">
-      Com experiência em desenvolvimento mobile com React Native e web com Vue.js, procuro oportunidades onde possa aplicar e continuar a crescer nas duas vertentes — design e código.
-    </p>
-  </div>
+        <article class="card reveal">
+          <div class="card-media"><img src="assets/aquago.png" alt="Ecrãs da app AquaGo num iPhone" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta" data-pt="App iOS" data-en="iOS app">App iOS</div>
+            <h3>AquaGo</h3>
+            <p data-pt="App de hidratação que regista o consumo diário de água, define metas pessoais e mostra num mapa as fontes de água mais próximas." data-en="Hydration app that tracks daily water intake, sets personal goals and maps the nearest water fountains.">App de hidratação que regista o consumo diário de água, define metas pessoais e mostra num mapa as fontes de água mais próximas.</p>
+            <ul class="tags"><li>React Native</li><li>iOS</li><li>Figma</li></ul>
+          </div>
+        </article>
 
-  <div class="reveal" style="transition-delay: 0.2s">
-    <div class="skills-orbit">
-      <div class="skill-pill primary">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-        Figma
-      </div>
-      <div class="skill-pill primary">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg>
-        UI / UX Design
-      </div>
-      <div class="skill-pill primary">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-        Protopie
-      </div>
-      <div class="skill-pill primary">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-        HTML &amp; CSS
-      </div>
-      <div class="skill-pill primary">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
-        JavaScript
-      </div>
-      <div class="skill-pill primary">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 19h20L12 2z"/></svg>
-        Vue.js
-      </div>
-      <div class="skill-pill">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-        TypeScript
-      </div>
-      <div class="skill-pill">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-        Bootstrap
-      </div>
-      <div class="skill-pill">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        React Native
-      </div>
-      <div class="skill-pill">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        Node.js
-      </div>
-      <div class="skill-pill">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-        SQL / MongoDB
-      </div>
-      <div class="skill-pill">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        WordPress
+        <article class="card reveal">
+          <div class="card-media"><img src="assets/powertrack.png" alt="Dashboard da PowerTrack num tablet" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta" data-pt="Web app" data-en="Web app">Web app</div>
+            <h3>PowerTrack</h3>
+            <p data-pt="Gestão de energia doméstica, com gráficos que mostram o consumo da casa em tempo real." data-en="Household energy management, with charts showing the home's consumption in real time.">Gestão de energia doméstica, com gráficos que mostram o consumo da casa em tempo real.</p>
+            <ul class="tags"><li>Vue.js</li><li>Node.js</li><li>API</li></ul>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-media"><img src="assets/mapa-peregrino.png" alt="Web app Mapa do Peregrino num portátil" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta" data-pt="Web app" data-en="Web app">Web app</div>
+            <h3>Mapa do Peregrino</h3>
+            <p data-pt="Para quem faz o Caminho de Santiago: um feed onde os peregrinos partilham o percurso e uma área de administração." data-en="For people walking the Camino de Santiago: a feed where pilgrims share their route, plus an admin area.">Para quem faz o Caminho de Santiago: um feed onde os peregrinos partilham o percurso e uma área de administração.</p>
+            <ul class="tags"><li>JavaScript</li><li>Bootstrap</li><li>Figma</li></ul>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-media"><img src="assets/vibe-studio.png" alt="Website da Vibe Studio num ecrã de computador" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta" data-pt="Website · E-commerce" data-en="Website · E-commerce">Website · E-commerce</div>
+            <h3>Vibe Studio</h3>
+            <p data-pt="Site do evento anual de uma escola de dança, com venda de bilhetes para workshops e espetáculos." data-en="Website for a dance school's yearly event, with ticket sales for workshops and shows.">Site do evento anual de uma escola de dança, com venda de bilhetes para workshops e espetáculos.</p>
+            <ul class="tags"><li>Vue.js</li><li>Figma</li></ul>
+          </div>
+        </article>
+
+        <article class="card featured reveal">
+          <div class="card-media"><img src="assets/alma.png" alt="Landing page do festival ALMA em dois telemóveis" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta" data-pt="Design · Landing page" data-en="Design · Landing page">Design · Landing page</div>
+            <h3 data-pt="ALMA, festival de música" data-en="ALMA music festival">ALMA, festival de música</h3>
+            <p data-pt="Identidade e landing page para um festival fictício, a contar a história através da tipografia, da imagem e da cor." data-en="Identity and landing page for a fictional festival, telling its story through type, imagery and colour.">Identidade e landing page para um festival fictício, a contar a história através da tipografia, da imagem e da cor.</p>
+            <ul class="tags"><li>Figma</li><li>Photoshop</li><li>Illustrator</li></ul>
+          </div>
+        </article>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="projects-header reveal">
-    <h2 data-pt="Projetos<br><em>Selecionados</em>" data-en="Selected<br><em>Projects</em>">Projetos<br><em>Selecionados</em></h2>
-    <p data-pt="Uma seleção de trabalhos académicos e pessoais que demonstram o meu processo criativo." data-en="A selection of academic and personal work showcasing my creative process.">Uma seleção de trabalhos académicos e pessoais que demonstram o meu processo criativo.</p>
-  </div>
-
-  <div class="project-list">
-    <div class="project-item reveal">
-      <span class="project-num">01</span>
-      <div class="project-info">
-        <h3>ALMA — Festival de Música</h3>
-        <p data-pt="Landing page para festival fictício. Visual storytelling com tipografia, imagem e cor." data-en="Landing page for a fictional music festival. Visual storytelling through typography, imagery and colour.">Landing page para festival fictício. Visual storytelling com tipografia, imagem e cor.</p>
+  <!-- ABOUT -->
+  <section id="sobre">
+    <div class="wrap about">
+      <div class="about-text reveal">
+        <h2 data-pt="Sobre mim" data-en="About me">Sobre mim</h2>
+        <p data-pt="Estudei Tecnologias e Sistemas de Informação para a Web na ESMAD (P.Porto), e foi aí que percebi que não queria escolher entre design e programação." data-en="I studied Web Information Technologies and Systems at ESMAD (P.Porto), which is where I realised I didn't want to choose between design and development.">Estudei Tecnologias e Sistemas de Informação para a Web na ESMAD (P.Porto), e foi aí que percebi que não queria escolher entre design e programação.</p>
+        <p data-pt="Desenhar primeiro ajuda-me a programar melhor, e saber programar ajuda-me a desenhar coisas que dá mesmo para construir. Tenho trabalhado sobretudo com Vue.js na web e React Native no mobile." data-en="Designing first makes me a better developer, and knowing how to code helps me design things that can actually be built. I've mostly worked with Vue.js on the web and React Native on mobile.">Desenhar primeiro ajuda-me a programar melhor, e saber programar ajuda-me a desenhar coisas que dá mesmo para construir. Tenho trabalhado sobretudo com Vue.js na web e React Native no mobile.</p>
       </div>
-      <div class="project-tags">
-        <span class="tag">Figma</span>
-        <span class="tag">Photoshop</span>
-        <span class="tag">Illustrator</span>
-      </div>
-      <div class="img-frame project-img-frame">
-        <img src="assets/Rectangle.png" alt="AquaGo App">
-        <span class="frame-label" data-pt="Imagem" data-en="Image">Imagem</span>
-      </div>
-    </div>
-
-    <div class="project-item reveal" style="transition-delay:0.1s">
-      <span class="project-num">02</span>
-      <div class="project-info">
-        <h3>Vibe Studio — Dance School</h3>
-        <p data-pt="Website para evento anual com venda de bilhetes para workshops e espetáculos." data-en="Website for an annual dance school event with ticket sales for workshops and shows.">Website para evento anual com venda de bilhetes para workshops e espetáculos.</p>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Vue.js</span>
-        <span class="tag">Figma</span>
-        <span class="tag">E-commerce</span>
-      </div>
-      <div class="img-frame project-img-frame">
-        <img src="assets/Mac Studio.png" alt="AquaGo App">
-        <span class="frame-label" data-pt="Imagem" data-en="Image">Imagem</span>
-      </div>
-    </div>
-
-    <div class="project-item reveal" style="transition-delay:0.2s">
-      <span class="project-num">03</span>
-      <div class="project-info">
-        <h3>Mapa do Peregrino</h3>
-        <p data-pt="Web app para peregrinos do Caminho de Santiago com feed interativo e área admin." data-en="Web app for Camino de Santiago pilgrims with an interactive feed and admin area.">Web app para peregrinos do Caminho de Santiago com feed interativo e área admin.</p>
-      </div>
-      <div class="project-tags">
-        <span class="tag">JavaScript</span>
-        <span class="tag">Bootstrap</span>
-        <span class="tag">Figma</span>
-      </div>
-      <div class="img-frame project-img-frame">
-        <img src="assets/​ HP Elite Dragonfly.png" alt="AquaGo App">
-        <span class="frame-label" data-pt="Imagem" data-en="Image">Imagem</span>
-      </div>
-    </div>
-
-    <div class="project-item reveal" style="transition-delay:0.3s">
-      <span class="project-num">04</span>
-      <div class="project-info">
-        <h3>PowerTrack</h3>
-        <p data-pt="App web de gestão de energia doméstica com visualização de dados em tempo real." data-en="Web app for household energy management with real-time data visualisation.">App web de gestão de energia doméstica com visualização de dados em tempo real.</p>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Vue.js</span>
-        <span class="tag">Node.js</span>
-        <span class="tag">API</span>
-      </div>
-      <div class="img-frame project-img-frame">
-        <img src="assets/iPad Mini.png" alt="AquaGo App">
-        <span class="frame-label" data-pt="Imagem" data-en="Image">Imagem</span>
-      </div>
-    </div>
-
-    <div class="project-item reveal" style="transition-delay:0.4s">
-      <span class="project-num">05</span>
-      <div class="project-info">
-        <h3>F3M Portal do Cliente</h3>
-        <p data-pt="App android em React Native — gestão de documentos, tickets de suporte e permissões de acesso. Desenvolvida em estágio profissional." data-en="android app in React Native — document management, support tickets and user access permissions. Built during a professional internship.">App android em React Native — gestão de documentos, tickets de suporte e permissões de acesso. Desenvolvida em estágio profissional.</p>
-      </div>
-      <div class="project-tags">
-        <span class="tag">React Native</span>
-        <span class="tag">android</span>
-        <span class="tag">Figma</span>
-      </div>
-      <div class="img-frame project-img-frame">
-        <img src="assets/iPhone 15 Pro.png" alt="AquaGo App">
-        <span class="frame-label" data-pt="Imagem" data-en="Image">Imagem</span>
-      </div>
-    </div>
-
-    <div class="project-item reveal" style="transition-delay:0.5s">
-      <span class="project-num">06</span>
-      <div class="project-info">
-        <h3>AquaGo</h3>
-        <p data-pt="App iOS de hidratação e localização de fontes de água — consumo diário, metas pessoais e mapa interativo." data-en="iOS hydration app with water point mapping — daily intake tracking, personal goals and interactive map.">App iOS de hidratação e localização de fontes de água — consumo diário, metas pessoais e mapa interativo.</p>
-      </div>
-      <div class="project-tags">
-        <span class="tag">React Native</span>
-        <span class="tag">iOS</span>
-        <span class="tag">Figma</span>
-      </div>
-      <div class="img-frame project-img-frame">
-        <img src="assets/iPhone 16.png" alt="AquaGo App">
-        <span class="frame-label" data-pt="Imagem" data-en="Image">Imagem</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="exp-layout">
-    <div class="exp-header reveal">
-      <div class="section-label" data-pt="Experiência" data-en="Experience">Experiência</div>
-      <br><br>
-      <h2 data-pt="Percurso<br><em>profissional</em>" data-en="Professional<br><em>journey</em>">Percurso<br><em>profissional</em></h2>
-    </div>
-    <div class="exp-list">
-      <div class="exp-item reveal">
+      <div class="skills reveal">
         <div>
-          <div class="exp-title" data-pt="Estagiária — Mobile Developer" data-en="Intern — Mobile Developer">Estagiária — Mobile Developer</div>
-          <div class="exp-place">F3M — Software e Sistemas de Informação</div>
-          <ul class="exp-bullets">
-            <li data-pt="Desenvolvimento de aplicação mobile em React Native para iOS" data-en="Mobile app development in React Native for iOS">Desenvolvimento de aplicação mobile em React Native para iOS</li>
-            <li data-pt="Design e implementação de interfaces no portal do cliente" data-en="Design and implementation of interfaces for the client portal">Design e implementação de interfaces no portal do cliente</li>
-            <li data-pt="Gestão de tickets de suporte, documentos e permissões de acesso" data-en="Support ticket, document and access permission management">Gestão de tickets de suporte, documentos e permissões de acesso</li>
-            <li data-pt="Colaboração com equipa de produto em ambiente profissional real" data-en="Collaboration with the product team in a real professional environment">Colaboração com equipa de produto em ambiente profissional real</li>
-          </ul>
+          <h3>Design</h3>
+          <ul><li>Figma</li><li>Protopie</li><li>UI/UX</li><li>Photoshop</li><li>Illustrator</li></ul>
         </div>
-        <div class="exp-year">2025</div>
-      </div>
-
-      <div class="exp-item reveal" style="transition-delay:0.1s">
         <div>
-          <div class="exp-title" data-pt="Instrutora" data-en="Instructor">Instrutora</div>
-          <div class="exp-place" data-pt="Academia de Atividade Infantil · <em style='font-style:italic;opacity:0.5;font-size:0.9em'>Part-time durante o verão</em>" data-en="Children's Activity Academy · <em style='font-style:italic;opacity:0.5;font-size:0.9em'>Part-time during the summer</em>">Academia de Atividade Infantil · <em style="font-style:italic;opacity:0.5;font-size:0.9em">Part-time durante o curso</em></div>
-          <ul class="exp-bullets">
-            <li data-pt="Orientação de exercícios físicos e atividades para crianças" data-en="Guided physical exercise and activities for children">Orientação de exercícios físicos e atividades para crianças</li>
-            <li data-pt="Supervisão e manutenção da disciplina em grupo" data-en="Group supervision and behaviour management">Supervisão e manutenção da disciplina em grupo</li>
-          </ul>
+          <h3>Front-end</h3>
+          <ul><li>HTML &amp; CSS</li><li>JavaScript</li><li>TypeScript</li><li>Vue.js</li><li>React Native</li><li>Bootstrap</li></ul>
+        </div>
+        <div>
+          <h3 data-pt="Também uso" data-en="Also">Também uso</h3>
+          <ul><li>Node.js</li><li>SQL</li><li>MongoDB</li><li>WordPress</li></ul>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="exp-item reveal" style="transition-delay:0.2s">
-        <div>
-          <div class="exp-title" data-pt="Colaboradora" data-en="Assistant">Colaboradora</div>
-          <div class="exp-place" data-pt="Infantário · <em style='font-style:italic;opacity:0.5;font-size:0.9em'>Part-time durante o curso</em>" data-en="Nursery · <em style='font-style:italic;opacity:0.5;font-size:0.9em'>Part-time while studying</em>">Infantário · <em style="font-style:italic;opacity:0.5;font-size:0.9em">Part-time durante o curso</em></div>
-          <ul class="exp-bullets">
-            <li data-pt="Apoio no cuidado e acompanhamento de crianças" data-en="Support in childcare and supervision">Apoio no cuidado e acompanhamento de crianças</li>
-            <li data-pt="Organização de atividades educativas e recreativas" data-en="Organisation of educational and recreational activities">Organização de atividades educativas e recreativas</li>
+  <!-- EXPERIENCE -->
+  <section id="experiencia">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-pt="Percurso" data-en="Experience">Percurso</h2>
+      </div>
+      <ol class="timeline">
+        <li class="reveal">
+          <div class="when">2025</div>
+          <div>
+            <div class="role" data-pt="Mobile Developer (estágio)" data-en="Mobile Developer (internship)">Mobile Developer (estágio)</div>
+            <div class="where">F3M, Software e Sistemas de Informação</div>
+            <p class="role-desc" data-pt="Design e desenvolvimento de uma app mobile em React Native, integrada numa equipa de produto." data-en="Design and development of a React Native mobile app as part of a product team.">Design e desenvolvimento de uma app mobile em React Native, integrada numa equipa de produto.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <div class="when" data-pt="Verões" data-en="Summers">Verões</div>
+          <div>
+            <div class="role" data-pt="Instrutora" data-en="Instructor">Instrutora</div>
+            <div class="where" data-pt="Academia de atividade infantil" data-en="Children's activity academy">Academia de atividade infantil</div>
+            <p class="role-desc" data-pt="Orientação de atividades físicas para grupos de crianças." data-en="Leading physical activities for groups of children.">Orientação de atividades físicas para grupos de crianças.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <div class="when" data-pt="Durante o curso" data-en="While studying">Durante o curso</div>
+          <div>
+            <div class="role" data-pt="Colaboradora" data-en="Assistant">Colaboradora</div>
+            <div class="where" data-pt="Infantário" data-en="Nursery">Infantário</div>
+            <p class="role-desc" data-pt="Acompanhamento de crianças e organização de atividades educativas." data-en="Childcare and organising educational activities.">Acompanhamento de crianças e organização de atividades educativas.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="extra">
+        <div class="box reveal">
+          <h3 data-pt="Formação" data-en="Education">Formação</h3>
+          <strong data-pt="Licenciatura em Tecnologias e Sistemas de Informação para a Web" data-en="BSc in Web Information Technologies and Systems">Licenciatura em Tecnologias e Sistemas de Informação para a Web</strong>
+          <span>ESMAD, P.Porto</span>
+        </div>
+        <div class="box reveal">
+          <h3 data-pt="Línguas" data-en="Languages">Línguas</h3>
+          <ul class="langs">
+            <li><span data-pt="Português" data-en="Portuguese">Português</span><span data-pt="Nativo" data-en="Native">Nativo</span></li>
+            <li><span data-pt="Inglês" data-en="English">Inglês</span><span data-pt="B2 certificado" data-en="B2 certified">B2 certificado</span></li>
+            <li><span data-pt="Espanhol" data-en="Spanish">Espanhol</span><span data-pt="Intermédio" data-en="Intermediate">Intermédio</span></li>
           </ul>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- EDUCATION -->
-<section id="education">
-  <div class="edu-grid">
-    <div class="edu-card reveal">
-      <div class="edu-label" data-pt="Formação Académica" data-en="Education">Formação Académica</div>
-      <div class="edu-title" data-pt="Licenciatura em Tecnologias e Sistemas de Informação para a Web" data-en="BSc in Web Information Technologies and Systems">Licenciatura em Tecnologias e Sistemas de Informação para a Web</div>
-      <div class="edu-place">P.Porto — ESMAD, Escola Superior de Media Artes e Design</div>
+  <!-- CONTACT -->
+  <section id="contacto">
+    <div class="wrap">
+      <h2 data-pt="Tens um projeto ou uma vaga? Fala comigo." data-en="Got a project or an opening? Let's talk.">Tens um projeto ou uma vaga? Fala comigo.</h2>
+      <p data-pt="Procuro uma oportunidade em front-end ou UI/UX. Presencial, híbrido ou remoto." data-en="I'm looking for a role in front-end or UI/UX. On-site, hybrid or remote.">Procuro uma oportunidade em front-end ou UI/UX. Presencial, híbrido ou remoto.</p>
+      <a class="mail" href="mailto:joanamartinsdev@gmail.com">joanamartinsdev@gmail.com</a>
+      <ul class="socials">
+        <li><a href="https://github.com/JoanaaMartins" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.behance.net/joanamartins61" target="_blank" rel="noopener">Behance</a></li>
+      </ul>
     </div>
-
-    <div class="lang-card reveal" style="transition-delay:0.15s">
-      <div class="edu-label" data-pt="Línguas" data-en="Languages">Línguas</div>
-      <div class="lang-item">
-        <span class="lang-name" data-pt="Inglês" data-en="English">Inglês</span>
-        <span class="lang-level" data-pt="B2 Certificado" data-en="B2 Certified">B2 Certificado</span>
-      </div>
-      <div class="lang-item">
-        <span class="lang-name" data-pt="Espanhol" data-en="Spanish">Espanhol</span>
-        <span class="lang-level" data-pt="Intermédio" data-en="Intermediate">Intermédio</span>
-      </div>
-      <div class="lang-item">
-        <span class="lang-name" data-pt="Português" data-en="Portuguese">Português</span>
-        <span class="lang-level" data-pt="Nativo" data-en="Native">Nativo</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="contact-bg" data-pt="Olá" data-en="Hello">Olá</div>
-  <div class="contact-content reveal">
-    <div class="contact-tag" data-pt="Disponível para trabalhar" data-en="Available for work">Disponível para trabalhar</div>
-    <h2 data-pt="Vamos <em>criar</em><br>algo juntos?" data-en="Let's <em>build</em><br>something together?">Vamos <em>criar</em><br>algo juntos?</h2>
-    <p class="contact-sub" data-pt="À procura de oportunidade profissional em design e desenvolvimento.<br>Disponível para funções presenciais, híbridas ou em regime de teletrabalho." data-en="Looking for a professional opportunity in design and development.<br>Available for on-site, hybrid or remote roles.">
-      À procura de oportunidade profissional em design e desenvolvimento.<br>
-      Disponível para funções presenciais, híbridas ou em regime de teletrabalho.
-    </p>
-    <div class="contact-links">
-      <a href="mailto:joanamartinsdev@gmail.com" class="contact-link">
-        <span class="contact-link-label" data-pt="Email Dev" data-en="Dev Email">Email Dev</span>
-        <span class="contact-link-value">joanamartinsdev@gmail.com</span>
-      </a>
-      <a href="https://github.com/JoanaaMartins" target="_blank" class="contact-link">
-        <span class="contact-link-label">GitHub</span>
-        <span class="contact-link-value">JoanaaMartins</span>
-      </a>
-      <a href="https://www.behance.net/joanamartins61" target="_blank" class="contact-link">
-        <span class="contact-link-label">Behance</span>
-        <span class="contact-link-value">joanamartins61</span>
-      </a>
-    </div>
-  </div>
-</section>
+  </section>
+</main>
 
 <footer>
-  <span class="footer-name">Joana Martins</span>
-  <span class="footer-copy">Designer & Developer — Barcelos, Braga © 2025</span>
+  <div class="wrap">
+    <span>© <span id="year">2025</span> Joana Martins</span>
+    <a href="#top" data-pt="Voltar ao topo ↑" data-en="Back to top ↑">Voltar ao topo ↑</a>
+  </div>
 </footer>
 
 <script>
-  // Cursor
-  const cursor = document.getElementById('cursor');
-  const ring = document.getElementById('cursorRing');
-  let mx = 0, my = 0, rx = 0, ry = 0;
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    cursor.style.left = mx + 'px';
-    cursor.style.top = my + 'px';
-  });
-  function animateRing() {
-    rx += (mx - rx) * 0.12;
-    ry += (my - ry) * 0.12;
-    ring.style.left = rx + 'px';
-    ring.style.top = ry + 'px';
-    requestAnimationFrame(animateRing);
-  }
-  animateRing();
-  document.querySelectorAll('a, button, .project-item, .skill-pill').forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      ring.style.width = '56px'; ring.style.height = '56px';
-      ring.style.borderColor = 'var(--accent)';
-      cursor.style.transform = 'translate(-50%, -50%) scale(2)';
-      cursor.style.background = 'var(--accent)';
-    });
-    el.addEventListener('mouseleave', () => {
-      ring.style.width = '32px'; ring.style.height = '32px';
-      ring.style.borderColor = 'var(--ink)';
-      cursor.style.transform = 'translate(-50%, -50%) scale(1)';
-      cursor.style.background = 'var(--ink)';
-    });
-  });
+  document.documentElement.classList.add('js');
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Nav dark detection
-  const navEl = document.querySelector('nav');
-  const darkSections = document.querySelectorAll('#experience, #education');
-  function updateNav() {
-    const nb = navEl.getBoundingClientRect().bottom;
-    let onDark = false;
-    darkSections.forEach(s => {
-      const r = s.getBoundingClientRect();
-      if (r.top < nb && r.bottom > 0) onDark = true;
-    });
-    navEl.classList.toggle('on-dark', onDark);
+  // Header border on scroll
+  const header = document.querySelector('header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const nav = document.getElementById('nav');
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
   }
-  window.addEventListener('scroll', updateNav, { passive: true });
-  updateNav();
+  menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
   // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
-  }, { threshold: 0.1 });
-  reveals.forEach(el => observer.observe(el));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
 
-  // Language switcher
-  let currentLang = 'pt';
-
+  // Language
   function setLang(lang) {
-    currentLang = lang;
     document.documentElement.lang = lang;
-    document.getElementById('btnPT').classList.toggle('active', lang === 'pt');
-    document.getElementById('btnEN').classList.toggle('active', lang === 'en');
-
+    document.querySelectorAll('.lang button').forEach(b =>
+      b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     document.querySelectorAll('[data-pt]').forEach(el => {
       const text = el.getAttribute('data-' + lang);
       if (text !== null) el.innerHTML = text;
     });
+    try { localStorage.setItem('lang', lang); } catch (e) {}
   }
+  document.querySelectorAll('.lang button').forEach(b =>
+    b.addEventListener('click', () => setLang(b.dataset.lang)));
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  if (saved === 'en') setLang('en');
 </script>
 </body>
 </html>
