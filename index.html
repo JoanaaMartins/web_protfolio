@@ -167,6 +167,11 @@
   .card.featured { grid-column: 1 / -1; flex-direction: row; }
   .card.featured .card-media { flex: 1.2; aspect-ratio: auto; min-height: 340px; }
   .card.featured .card-body { flex: 1; padding: clamp(24px, 4vw, 44px); justify-content: center; }
+  .card.case { grid-column: 1 / -1; }
+  .card.case .case-main { aspect-ratio: 16 / 9; }
+  .case-row { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+  .case-row .card-body { padding: clamp(24px, 4vw, 44px); justify-content: center; }
+  .case-row .case-side { aspect-ratio: auto; min-height: 320px; border-left: 1px solid var(--line); }
   .badge {
     position: absolute; top: 16px; left: 16px;
     display: inline-flex; align-items: center; gap: 6px;
@@ -246,6 +251,9 @@
     .card.featured { flex-direction: column; }
     .card.featured .card-media { min-height: 0; aspect-ratio: 4 / 3; }
     .about { grid-template-columns: 1fr; }
+    .case-row { grid-template-columns: 1fr; }
+    .case-row .case-side { min-height: 0; aspect-ratio: 4 / 3; border-left: 0; border-top: 1px solid var(--line); }
+    .card.case .case-main { aspect-ratio: 4 / 3; }
   }
 
   /* Mobile */
@@ -315,10 +323,25 @@
     <div class="wrap">
       <div class="section-head">
         <h2 data-pt="Projetos" data-en="Work">Projetos</h2>
-        <p data-pt="Um projeto profissional e alguns trabalhos académicos e pessoais, do design ao código." data-en="One professional project plus academic and personal work, from design to code.">Um projeto profissional e alguns trabalhos académicos e pessoais, do design ao código.</p>
+        <p data-pt="Do design ao código: um projeto pessoal, um profissional e alguns académicos." data-en="From design to code: a personal project, a professional one and some academic work.">Do design ao código: um projeto pessoal, um profissional e alguns académicos.</p>
       </div>
 
       <div class="grid">
+        <!-- Cards: projeto pessoal (prints com dados de exemplo) -->
+        <article class="card case reveal">
+          <div class="card-media case-main"><img src="assets/cards-web-mobile.png" alt="App Cards na versão web, com barra lateral, e no telemóvel" loading="lazy"></div>
+          <div class="case-row">
+            <div class="card-body">
+              <div class="card-meta" data-pt="Projeto pessoal · iOS e web (PWA) · 2026" data-en="Personal project · iOS and web (PWA) · 2026">Projeto pessoal · iOS e web (PWA) · 2026</div>
+              <h3>Cards</h3>
+              <p data-pt="Uma app de finanças pessoais em que cada conta é um cartão. Regista receitas e despesas, planeia o mês com uma checklist de pagamentos recorrentes, acompanha objetivos de poupança e mostra para onde foi o dinheiro." data-en="A personal finance app where every account is a card. It tracks income and spending, plans the month with a checklist of recurring payments, follows savings goals and shows where the money went.">Uma app de finanças pessoais em que cada conta é um cartão. Regista receitas e despesas, planeia o mês com uma checklist de pagamentos recorrentes, acompanha objetivos de poupança e mostra para onde foi o dinheiro.</p>
+              <p data-pt="Desenhei e desenvolvi tudo sozinha: a interface, a app em React Native com Expo e o backend em Supabase. No computador tem uma barra lateral; no telemóvel, uma barra de separadores e instala-se como app." data-en="I designed and built all of it on my own: the interface, the React Native app with Expo and the Supabase backend. On desktop it has a sidebar; on a phone it has a tab bar and installs like an app.">Desenhei e desenvolvi tudo sozinha: a interface, a app em React Native com Expo e o backend em Supabase. No computador tem uma barra lateral; no telemóvel, uma barra de separadores e instala-se como app.</p>
+              <ul class="tags"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Supabase</li></ul>
+            </div>
+            <div class="card-media case-side"><img src="assets/cards-mobile.png" alt="Três ecrãs da app Cards no telemóvel: plano, carteira e relatório" loading="lazy"></div>
+          </div>
+        </article>
+
         <!-- F3M: kept deliberately vague (confidential) -->
         <article class="card featured reveal">
           <div class="card-media">
@@ -354,25 +377,7 @@
           </div>
         </article>
 
-        <article class="card reveal">
-          <div class="card-media"><img src="assets/mapa-peregrino.png" alt="Web app Mapa do Peregrino num portátil" loading="lazy"></div>
-          <div class="card-body">
-            <div class="card-meta" data-pt="Web app" data-en="Web app">Web app</div>
-            <h3>Mapa do Peregrino</h3>
-            <p data-pt="Para quem faz o Caminho de Santiago: um feed onde os peregrinos partilham o percurso e uma área de administração." data-en="For people walking the Camino de Santiago: a feed where pilgrims share their route, plus an admin area.">Para quem faz o Caminho de Santiago: um feed onde os peregrinos partilham o percurso e uma área de administração.</p>
-            <ul class="tags"><li>JavaScript</li><li>Bootstrap</li><li>Figma</li></ul>
-          </div>
-        </article>
 
-        <article class="card reveal">
-          <div class="card-media"><img src="assets/vibe-studio.png" alt="Website da Vibe Studio num ecrã de computador" loading="lazy"></div>
-          <div class="card-body">
-            <div class="card-meta" data-pt="Website · E-commerce" data-en="Website · E-commerce">Website · E-commerce</div>
-            <h3>Vibe Studio</h3>
-            <p data-pt="Site do evento anual de uma escola de dança, com venda de bilhetes para workshops e espetáculos." data-en="Website for a dance school's yearly event, with ticket sales for workshops and shows.">Site do evento anual de uma escola de dança, com venda de bilhetes para workshops e espetáculos.</p>
-            <ul class="tags"><li>Vue.js</li><li>Figma</li></ul>
-          </div>
-        </article>
 
         <article class="card featured reveal">
           <div class="card-media"><img src="assets/alma.png" alt="Landing page do festival ALMA em dois telemóveis" loading="lazy"></div>
