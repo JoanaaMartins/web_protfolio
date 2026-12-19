@@ -123,7 +123,6 @@
   .section-head p { color: var(--muted); max-width: 42ch; }
 
   /* Projects */
-  #projetos { border-top: 1px solid var(--line); }
   .grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -283,11 +282,120 @@
     .timeline > li { grid-template-columns: 1fr; gap: 6px; padding: 22px 0; }
     .extra { grid-template-columns: 1fr; }
   }
+
+  /* ---------- Interactions & motion ---------- */
+  .progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--sp, 0)); }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .hero h1 .w { display: inline-block; }
+  .js .hero h1 .w { opacity: 0; transform: translateY(0.45em); animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 70ms + 100ms); }
+  .js .hero .status, .js .hero .lead, .js .hero-actions { opacity: 0; animation: fade .8s ease forwards; }
+  .js .hero .status { animation-delay: 0s; }
+  .js .hero .lead { animation-delay: .55s; }
+  .js .hero-actions { animation-delay: .7s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* Design <-> code comparer */
+  .cmp { position: relative; aspect-ratio: 4 / 4.4; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: #ece8e1; touch-action: pan-y; user-select: none; -webkit-user-select: none; box-shadow: 0 30px 60px -30px rgba(23,22,20,.35); }
+  .js .cmp { opacity: 0; animation: fade .9s ease .35s forwards; }
+  .cmp-layer { position: absolute; inset: 0; padding: clamp(18px, 4%, 30px); }
+  .cmp-design { background-color: #ece8e1; background-image: radial-gradient(circle, rgba(23,22,20,.12) 1px, transparent 1.2px); background-size: 16px 16px; display: flex; align-items: center; justify-content: center; }
+  .ui { width: min(78%, 300px); background: #f5f5f7; border-radius: 26px; padding: 18px 16px 16px; box-shadow: 0 18px 40px -18px rgba(23,22,20,.4); font-family: var(--body); color: #0c0c0e; position: relative; }
+  .ui-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .ui-title { font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; }
+  .ui-bell { width: 22px; height: 22px; border-radius: 50%; background: #e4dcf8; }
+  .ui-label { font-size: .7rem; color: #6b6872; }
+  .ui-big { font-weight: 700; font-size: 1.6rem; letter-spacing: -0.03em; margin-bottom: 12px; }
+  .ui-card { border-radius: 14px; padding: 12px 14px 22px; margin-top: -12px; display: flex; justify-content: space-between; font-size: .8rem; font-weight: 600; box-shadow: 0 -6px 16px rgba(30,20,50,.08); }
+  .ui-card:first-of-type { margin-top: 0; }
+  .ui-card.c1 { background: #7a52e0; color: #fff; }
+  .ui-card.c2 { background: #e3e86b; }
+  .ui-card.c3 { background: #e4c6f0; padding-bottom: 46px; }
+  .ui-btn { margin-top: 10px; width: 100%; border: 0; border-radius: 999px; padding: 10px; background: #fff; font: inherit; font-size: .8rem; font-weight: 600; color: #0c0c0e; }
+  .sel { position: absolute; border: 1.5px solid #2f7cf6; border-radius: 4px; pointer-events: none; }
+  .sel::before, .sel::after { content: ''; position: absolute; width: 7px; height: 7px; background: #fff; border: 1.5px solid #2f7cf6; }
+  .sel::before { left: -4px; top: -4px; } .sel::after { right: -4px; bottom: -4px; }
+  .sel-tag { position: absolute; left: -1.5px; top: -22px; font-size: .68rem; background: #2f7cf6; color: #fff; padding: 2px 6px; border-radius: 4px 4px 4px 0; white-space: nowrap; font-family: var(--body); }
+  .cmp-code { background: #17161b; color: #d7d3e0; clip-path: inset(0 0 0 var(--x, 50%)); font: 500 clamp(.68rem, 1.05vw, .82rem)/1.7 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; display: flex; align-items: center; }
+  .cmp-code pre { margin: 0; white-space: pre; overflow: hidden; width: 100%; }
+  .t-tag { color: #f28b74; } .t-at { color: #e3e86b; } .t-str { color: #a8e6b8; } .t-com { color: #6f6a7d; } .t-kw { color: #c5a3ff; } .t-num { color: #f2c46d; }
+  .cmp-label { position: absolute; top: 14px; font-size: .78rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; z-index: 2; pointer-events: none; }
+  .cmp-label.l { left: 14px; background: rgba(255,255,255,.85); color: var(--ink); }
+  .cmp-label.r { right: 14px; background: rgba(255,255,255,.12); color: #f3f0ea; }
+  .cmp-handle { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 44px; margin-left: -22px; cursor: ew-resize; z-index: 3; display: flex; align-items: center; justify-content: center; background: none; border: 0; padding: 0; }
+  .cmp-handle::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(23,22,20,.15); }
+  .cmp-knob { position: relative; width: 42px; height: 42px; border-radius: 50%; background: #fff; box-shadow: 0 6px 18px rgba(23,22,20,.3); display: flex; align-items: center; justify-content: center; gap: 2px; color: var(--ink); font-size: .8rem; transition: transform .2s; }
+  .cmp-handle:hover .cmp-knob, .cmp.dragging .cmp-knob { transform: scale(1.12); }
+  .cmp-hint { margin-top: 12px; font-size: .88rem; color: var(--muted); text-align: center; }
+
+  /* Tools marquee */
+  .marquee { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; padding: 18px 0; background: var(--paper); }
+  .track { display: flex; width: max-content; gap: 48px; animation: slide 38s linear infinite; }
+  .marquee:hover .track { animation-play-state: paused; }
+  .track span { font-family: var(--display); font-weight: 600; font-size: clamp(1.2rem, 2.6vw, 1.9rem); letter-spacing: -0.02em; white-space: nowrap; display: inline-flex; align-items: center; gap: 48px; }
+  .track span::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* Card tilt + image lift */
+  .card { transition: transform .35s ease, box-shadow .35s ease; transform-style: preserve-3d; will-change: transform; }
+  .card.tilting { transition: transform .08s linear, box-shadow .35s ease; box-shadow: 0 24px 50px -28px rgba(23,22,20,.45); }
+
+  /* Animated timeline */
+  .timeline { position: relative; }
+  .timeline > li { position: relative; padding-left: 32px; }
+  .timeline::before, .timeline::after { content: ''; position: absolute; left: 6px; top: 0; bottom: 0; width: 2px; background: var(--line); }
+  .timeline::after { background: var(--accent); transform-origin: 50% 0; transform: scaleY(var(--tp, 0)); }
+  .timeline > li::before { content: ''; position: absolute; left: 0; top: 34px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line); z-index: 1; transition: border-color .3s, background .3s; }
+  .timeline > li.lit::before { border-color: var(--accent); background: var(--accent); }
+
+  /* Copy email */
+  .mail-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 32px; }
+  .mail-row .mail { margin-top: 0; }
+  .copy { font: inherit; font-size: .95rem; font-weight: 500; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(243,240,234,.3); background: none; color: var(--bg); cursor: pointer; transition: background .2s, color .2s; }
+  .copy:hover, .copy.done { background: var(--bg); color: var(--ink); }
+
+
+  .ui-card { position: relative; }
+  .sel { inset: -4px; }
+  .cmp-code { display: flex; align-items: center; justify-content: center; }
+  .ui.xr { background: #17161b; color: #d7d3e0; box-shadow: none; outline: 1px dashed rgba(215,211,224,.35); outline-offset: -1px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+  .ui.xr i { font-style: normal; }
+  .ui.xr .ui-title { font-size: .95rem; font-weight: 500; display: flex; gap: 4px; align-items: baseline; }
+  .ui.xr .ui-title i { font-size: .7rem; }
+  .ui.xr .ui-bell { background: none; border: 1px dashed rgba(215,211,224,.5); }
+  .ui.xr .ui-label { color: #9a95a8; font-size: .66rem; }
+  .ui.xr .ui-big { font-size: 1.25rem; font-weight: 500; letter-spacing: 0; line-height: 1.55; margin-bottom: 12px; }
+  .ui.xr .ui-card { background: #1f1d25; color: #d7d3e0; font-weight: 500; font-size: .72rem; border: 1px dashed; box-shadow: none; }
+  .ui.xr .c1 { border-color: #9a7bff; } .ui.xr .c2 { border-color: #e3e86b; } .ui.xr .c3 { border-color: #e4c6f0; }
+  .ui.xr .ui-btn { background: #1f1d25; color: #d7d3e0; border: 1px dashed rgba(215,211,224,.45); text-align: center; font-size: .72rem; font-weight: 500; }
+  .ui.xr .ui-top { flex-direction: row-reverse; }
+  .ui.xr .ui-label, .ui.xr .ui-big, .ui.xr .ui-btn { text-align: right; }
+  .ui.xr .ui-card { justify-content: flex-end; gap: 6px; }
+  .ui.xr .ui-btn { padding-right: 16px; }
+  .xr-note { position: absolute; right: 16px; bottom: -26px; font-size: .68rem; white-space: nowrap; }
+  .hero h1 { font-size: clamp(2.6rem, 6vw, 4.8rem); }
+  .ui-top { height: 28px; } .ui-label { height: 18px; line-height: 18px; } .ui-big { height: 40px; line-height: 40px; margin-bottom: 26px !important; } .ui-card { height: 46px; align-items: flex-start; } .ui-card.c3 { height: 70px; } .ui-btn { height: 38px; line-height: 18px; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .hero h1 .w, .js .hero .status, .js .hero .lead, .js .hero-actions, .js .cmp { opacity: 1; transform: none; animation: none; }
+    .track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; row-gap: 8px; }
+    .track span[aria-hidden] { display: none; }
+    .timeline::after { transform: scaleY(1); }
+  }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .cmp { aspect-ratio: 4 / 4.2; max-width: 520px; }
+  }
+  @media (max-width: 720px) {
+    .timeline > li { padding-left: 30px; }
+    .timeline > li::before { top: 26px; }
+  }
 </style>
 </head>
 <body>
 
 <header id="top">
+  <div class="progress" aria-hidden="true"></div>
   <div class="wrap header-inner">
     <a href="#top" class="logo">Joana Martins</a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" data-pt="Menu" data-en="Menu">Menu</button>
@@ -309,6 +417,7 @@
 <main>
   <!-- HERO -->
   <div class="wrap hero">
+    <div class="hero-text">
     <div class="status" data-pt="Disponível para trabalhar · Barcelos, PT" data-en="Open to work · Barcelos, PT">Disponível para trabalhar · Barcelos, PT</div>
     <h1 data-pt="Desenho no Figma e construo em código." data-en="I design in Figma, then build it in code.">Desenho no Figma e construo em código.</h1>
     <p class="lead" data-pt="Sou a Joana, front-end developer e UI/UX designer. Gosto de pegar numa ideia, perceber quem a vai usar e levá-la até uma interface que funciona de verdade, na web ou no telemóvel." data-en="I'm Joana, a front-end developer and UI/UX designer. I like taking an idea, understanding who will use it, and carrying it all the way to an interface that actually works, on the web or on a phone.">Sou a Joana, front-end developer e UI/UX designer. Gosto de pegar numa ideia, perceber quem a vai usar e levá-la até uma interface que funciona de verdade, na web ou no telemóvel.</p>
@@ -316,14 +425,53 @@
       <a href="#projetos" class="btn primary" data-pt="Ver projetos" data-en="See my work">Ver projetos</a>
       <a href="mailto:joanamartinsdev@gmail.com" class="btn ghost" data-pt="Enviar email" data-en="Send an email">Enviar email</a>
     </div>
+    </div>
+    <div class="hero-visual">
+      <div class="cmp" id="cmp" style="--x:56%">
+        <div class="cmp-layer cmp-design" aria-hidden="true">
+          <div class="ui">
+            <div class="ui-top"><span class="ui-title">Carteira</span><span class="ui-bell"></span></div>
+            <div class="ui-label">Saldo total</div>
+            <div class="ui-big">2 544,10 €</div>
+            <div class="ui-card c1"><span>Conta corrente</span><span>612,40 €</span><i class="sel"><span class="sel-tag">Card / Conta</span></i></div>
+            <div class="ui-card c2"><span>Poupança</span><span>500,00 €</span></div>
+            <div class="ui-card c3"><span>Pessoal</span><span>73,20 €</span></div>
+            <button class="ui-btn" tabindex="-1">+ Novo cartão</button>
+          </div>
+        </div>
+        <div class="cmp-layer cmp-code" aria-hidden="true">
+          <div class="ui xr">
+            <div class="ui-top"><span class="ui-title"><i class="t-tag">&lt;Title&gt;</i>Carteira</span><span class="ui-bell"></span></div>
+            <div class="ui-label"><i class="t-at">label</i>=<i class="t-str">"Saldo total"</i></div>
+            <div class="ui-big">{<i class="t-kw">euros</i>(total)}</div>
+            <div class="ui-card c1"><span>&lt;<i class="t-tag">Card</i> <i class="t-at">cor</i>=<i class="t-str">"violeta"</i></span><span>/&gt;</span></div>
+            <div class="ui-card c2"><span>&lt;<i class="t-tag">Card</i> <i class="t-at">cor</i>=<i class="t-str">"lima"</i></span><span>/&gt;</span></div>
+            <div class="ui-card c3"><span>&lt;<i class="t-tag">Card</i> <i class="t-at">cor</i>=<i class="t-str">"lilás"</i></span><span>/&gt;</span></div>
+            <div class="ui-btn">&lt;<i class="t-tag">Button</i> <i class="t-at">onPress</i>={<i class="t-kw">novo</i>} /&gt;</div>
+            <div class="xr-note"><i class="t-com">// borderRadius: 14 · gap: −12</i></div>
+          </div>
+        </div>
+        <span class="cmp-label l">Design</span>
+        <span class="cmp-label r" data-pt="Código" data-en="Code">Código</span>
+        <button class="cmp-handle" id="cmpHandle" type="button" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Comparar design e código"><span class="cmp-knob" aria-hidden="true">‹ ›</span></button>
+      </div>
+      <p class="cmp-hint" data-pt="Arrasta para ver o design a passar a código." data-en="Drag to watch the design turn into code.">Arrasta para ver o design a passar a código.</p>
+    </div>
+  </div>
+
+  <div class="marquee" aria-label="Ferramentas que uso">
+    <div class="track">
+      <span>Figma</span><span>React Native</span><span>Vue.js</span><span>TypeScript</span><span>Expo</span><span>Supabase</span><span>Node.js</span><span>Protopie</span>
+      <span aria-hidden="true">Figma</span><span aria-hidden="true">React Native</span><span aria-hidden="true">Vue.js</span><span aria-hidden="true">TypeScript</span><span aria-hidden="true">Expo</span><span aria-hidden="true">Supabase</span><span aria-hidden="true">Node.js</span><span aria-hidden="true">Protopie</span>
+    </div>
   </div>
 
   <!-- PROJECTS -->
   <section id="projetos">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <h2 data-pt="Projetos" data-en="Work">Projetos</h2>
-        <p data-pt="Do design ao código: um projeto pessoal, um profissional e alguns académicos." data-en="From design to code: a personal project, a professional one and some academic work.">Do design ao código: um projeto pessoal, um profissional e alguns académicos.</p>
+        <p data-pt="Apps e sites que desenhei e desenvolvi, do primeiro esboço ao código." data-en="Apps and websites I designed and built, from first sketch to code.">Apps e sites que desenhei e desenvolvi, do primeiro esboço ao código.</p>
       </div>
 
       <div class="grid">
@@ -370,7 +518,7 @@
         <article class="card reveal">
           <div class="card-media"><img src="assets/powertrack.png" alt="Dashboard e página de aparelhos da PowerTrack no browser" loading="lazy"></div>
           <div class="card-body">
-            <div class="card-meta" data-pt="Web app · Projeto académico em grupo" data-en="Web app · Academic group project">Web app · Projeto académico em grupo</div>
+            <div class="card-meta" data-pt="Web app · Em equipa" data-en="Web app · Team project">Web app · Em equipa</div>
             <h3>PowerTrack</h3>
             <p data-pt="Ajuda a perceber e reduzir o consumo de energia em casa. O dashboard mostra o consumo atual e o histórico, os aparelhos que mais gastam e a comparação com casas parecidas na mesma zona. Dá para definir objetivos diários, semanais ou mensais, gerir várias casas e receber alertas." data-en="Helps people understand and cut their home energy use. The dashboard shows current and past consumption, the appliances that use the most and how the home compares with similar houses nearby. Users can set daily, weekly or monthly goals, manage several homes and get alerts.">Ajuda a perceber e reduzir o consumo de energia em casa. O dashboard mostra o consumo atual e o histórico, os aparelhos que mais gastam e a comparação com casas parecidas na mesma zona. Dá para definir objetivos diários, semanais ou mensais, gerir várias casas e receber alertas.</p>
             <p data-pt="Front-end em Vue 3 com Pinia e API REST própria em Node.js e Express, com MySQL e autenticação JWT." data-en="Vue 3 front end with Pinia, and our own REST API in Node.js and Express, with MySQL and JWT authentication.">Front-end em Vue 3 com Pinia e API REST própria em Node.js e Express, com MySQL e autenticação JWT.</p>
@@ -385,7 +533,7 @@
           <div class="card-body">
             <div class="card-meta" data-pt="Design · Landing page" data-en="Design · Landing page">Design · Landing page</div>
             <h3 data-pt="ALMA, festival de música" data-en="ALMA music festival">ALMA, festival de música</h3>
-            <p data-pt="Identidade e landing page para um festival fictício, a contar a história através da tipografia, da imagem e da cor." data-en="Identity and landing page for a fictional festival, telling its story through type, imagery and colour.">Identidade e landing page para um festival fictício, a contar a história através da tipografia, da imagem e da cor.</p>
+            <p data-pt="Conceito de identidade e landing page para um festival de música, a contar a história através da tipografia, da imagem e da cor." data-en="Identity concept and landing page for a music festival, telling its story through type, imagery and colour.">Conceito de identidade e landing page para um festival de música, a contar a história através da tipografia, da imagem e da cor.</p>
             <ul class="tags"><li>Figma</li><li>Photoshop</li><li>Illustrator</li></ul>
           </div>
         </article>
@@ -421,7 +569,7 @@
   <!-- EXPERIENCE -->
   <section id="experiencia">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <h2 data-pt="Percurso" data-en="Experience">Percurso</h2>
       </div>
       <ol class="timeline">
@@ -474,7 +622,10 @@
     <div class="wrap">
       <h2 data-pt="Tens um projeto ou uma vaga? Fala comigo." data-en="Got a project or an opening? Let's talk.">Tens um projeto ou uma vaga? Fala comigo.</h2>
       <p data-pt="Procuro uma oportunidade em front-end ou UI/UX. Presencial, híbrido ou remoto." data-en="I'm looking for a role in front-end or UI/UX. On-site, hybrid or remote.">Procuro uma oportunidade em front-end ou UI/UX. Presencial, híbrido ou remoto.</p>
-      <a class="mail" href="mailto:joanamartinsdev@gmail.com">joanamartinsdev@gmail.com</a>
+      <div class="mail-row">
+        <a class="mail" href="mailto:joanamartinsdev@gmail.com">joanamartinsdev@gmail.com</a>
+        <button class="copy" id="copyMail" type="button" data-pt="Copiar email" data-en="Copy email">Copiar email</button>
+      </div>
       <ul class="socials">
         <li><a href="https://github.com/JoanaaMartins" target="_blank" rel="noopener">GitHub</a></li>
         <li><a href="https://www.behance.net/joanamartins61" target="_blank" rel="noopener">Behance</a></li>
@@ -521,6 +672,110 @@
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
   }
 
+
+  // ---------- Interactions ----------
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // Split hero title into words for the staggered entrance
+  function splitTitle() {
+    const h1 = document.querySelector('.hero h1');
+    const words = h1.textContent.trim().split(/\s+/);
+    h1.innerHTML = words.map((w, i) => `<span class="w" style="--i:${i}">${w}</span>`).join(' ');
+  }
+  splitTitle();
+
+  // Scroll progress + timeline fill
+  const timeline = document.querySelector('.timeline');
+  const items = [...document.querySelectorAll('.timeline > li')];
+  function onScrollFx() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    header.style.setProperty('--sp', max > 0 ? (scrollY / max).toFixed(4) : 0);
+    const r = timeline.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight * 0.7 - r.top) / r.height));
+    timeline.style.setProperty('--tp', p.toFixed(4));
+    items.forEach(li => li.classList.toggle('lit', li.getBoundingClientRect().top + 40 < innerHeight * 0.7));
+  }
+  window.addEventListener('scroll', onScrollFx, { passive: true });
+  window.addEventListener('resize', onScrollFx);
+  onScrollFx();
+
+  // Design <-> code comparer
+  const cmp = document.getElementById('cmp');
+  const handle = document.getElementById('cmpHandle');
+  let pos = 50, dragging = false, introRaf = null;
+  function setPos(v) {
+    pos = Math.max(0, Math.min(100, v));
+    cmp.style.setProperty('--x', pos + '%');
+    handle.setAttribute('aria-valuenow', Math.round(pos));
+  }
+  function fromEvent(e) {
+    const r = cmp.getBoundingClientRect();
+    setPos(((e.clientX - r.left) / r.width) * 100);
+  }
+  function stopIntro() { if (introRaf) cancelAnimationFrame(introRaf); introRaf = null; }
+  cmp.addEventListener('pointerdown', e => {
+    stopIntro(); dragging = true; cmp.classList.add('dragging');
+    cmp.setPointerCapture(e.pointerId); fromEvent(e);
+  });
+  cmp.addEventListener('pointermove', e => { if (dragging) fromEvent(e); });
+  const endDrag = () => { dragging = false; cmp.classList.remove('dragging'); };
+  cmp.addEventListener('pointerup', endDrag);
+  cmp.addEventListener('pointercancel', endDrag);
+  handle.addEventListener('keydown', e => {
+    const step = e.shiftKey ? 10 : 4;
+    if (e.key === 'ArrowLeft') { stopIntro(); setPos(pos - step); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { stopIntro(); setPos(pos + step); e.preventDefault(); }
+    if (e.key === 'Home') { stopIntro(); setPos(0); e.preventDefault(); }
+    if (e.key === 'End') { stopIntro(); setPos(100); e.preventDefault(); }
+  });
+  // Intro sweep: shows the code, then settles in the middle
+  if (!reduce) {
+    const keys = [[0, 88], [700, 88], [1700, 14], [2700, 56]];
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    let t0 = null;
+    setPos(88);
+    const step = ts => {
+      if (t0 === null) t0 = ts;
+      const t = ts - t0;
+      let i = 0;
+      while (i < keys.length - 1 && t > keys[i + 1][0]) i++;
+      if (i >= keys.length - 1) { setPos(keys[keys.length - 1][1]); introRaf = null; return; }
+      const [ta, va] = keys[i], [tb, vb] = keys[i + 1];
+      setPos(va + (vb - va) * ease((t - ta) / (tb - ta)));
+      introRaf = requestAnimationFrame(step);
+    };
+    setTimeout(() => { if (!dragging) introRaf = requestAnimationFrame(step); }, 500);
+  }
+
+  // Gentle tilt on project cards (mouse only)
+  if (finePointer && !reduce) {
+    document.querySelectorAll('.card').forEach(card => {
+      const max = card.classList.contains('case') || card.classList.contains('featured') ? 2 : 4;
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        card.classList.add('tilting');
+        card.style.transform = `perspective(1200px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg) translateY(-4px)`;
+      });
+      card.addEventListener('pointerleave', () => { card.classList.remove('tilting'); card.style.transform = ''; });
+    });
+  }
+
+  // Copy email
+  const copyBtn = document.getElementById('copyMail');
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('joanamartinsdev@gmail.com');
+      copyBtn.classList.add('done');
+      copyBtn.textContent = document.documentElement.lang === 'en' ? 'Copied ✓' : 'Copiado ✓';
+      setTimeout(() => {
+        copyBtn.classList.remove('done');
+        copyBtn.textContent = copyBtn.getAttribute('data-' + (document.documentElement.lang === 'en' ? 'en' : 'pt'));
+      }, 2000);
+    } catch (e) { window.location.href = 'mailto:joanamartinsdev@gmail.com'; }
+  });
+
   // Language
   function setLang(lang) {
     document.documentElement.lang = lang;
@@ -530,6 +785,7 @@
       const text = el.getAttribute('data-' + lang);
       if (text !== null) el.innerHTML = text;
     });
+    splitTitle();
     try { localStorage.setItem('lang', lang); } catch (e) {}
   }
   document.querySelectorAll('.lang button').forEach(b =>
