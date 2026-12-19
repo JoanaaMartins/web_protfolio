@@ -7,7 +7,7 @@
 <meta name="description" content="Portefólio de Joana Martins, front-end developer e UI/UX designer em Barcelos, Portugal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #f3f0ea;
@@ -19,8 +19,8 @@
     --radius: 14px;
     --pad: clamp(20px, 5vw, 64px);
     --max: 1180px;
-    --display: 'Bricolage Grotesque', system-ui, sans-serif;
-    --body: 'Instrument Sans', system-ui, sans-serif;
+    --display: 'Schibsted Grotesk', system-ui, sans-serif;
+    --body: 'Schibsted Grotesk', system-ui, sans-serif;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -91,10 +91,9 @@
     font-weight: 600;
     font-size: clamp(2.6rem, 7.5vw, 5.6rem);
     line-height: 1.02;
-    letter-spacing: -0.035em;
-    max-width: 14ch;
+    letter-spacing: -0.03em;
+    max-width: 18ch;
   }
-  .hero h1 .hl { color: var(--accent); }
   .hero p.lead {
     margin-top: 28px; max-width: 56ch;
     font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--muted);
@@ -153,7 +152,7 @@
   }
   .card:hover .card-media img { transform: scale(1.03); }
   .card-body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-  .card-meta { font-size: .82rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 500; }
+  .card-meta { font-size: .9rem; color: var(--muted); }
   .card h3 {
     font-family: var(--display); font-weight: 600;
     font-size: clamp(1.3rem, 2.2vw, 1.55rem); letter-spacing: -0.02em; line-height: 1.15;
@@ -184,7 +183,7 @@
   .about-text p { color: var(--muted); margin-top: 18px; max-width: 58ch; }
   .about-text p:first-of-type { margin-top: 24px; }
   .skills { display: grid; gap: 28px; align-content: start; }
-  .skills h3 { font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 500; margin-bottom: 10px; }
+  .skills h3 { font-size: 1rem; color: var(--ink); font-weight: 600; margin-bottom: 10px; }
   .skills ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
   .skills li {
     font-size: .95rem; padding: 6px 14px; border-radius: 999px;
@@ -203,7 +202,7 @@
   .role-desc { max-width: 62ch; }
   .extra { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.5vw, 28px); margin-top: clamp(32px, 5vw, 56px); }
   .box { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; background: var(--paper); }
-  .box h3 { font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 500; margin-bottom: 12px; }
+  .box h3 { font-size: 1rem; color: var(--muted); font-weight: 500; margin-bottom: 12px; }
   .box strong { font-family: var(--display); font-weight: 600; font-size: 1.15rem; display: block; line-height: 1.3; }
   .box span { color: var(--muted); }
   .langs { list-style: none; display: grid; gap: 8px; }
@@ -303,7 +302,7 @@
   <!-- HERO -->
   <div class="wrap hero">
     <div class="status" data-pt="Disponível para trabalhar · Barcelos, PT" data-en="Open to work · Barcelos, PT">Disponível para trabalhar · Barcelos, PT</div>
-    <h1 data-pt="Desenho no Figma, <span class='hl'>construo em código.</span>" data-en="I design in Figma, <span class='hl'>then build it in code.</span>">Desenho no Figma, <span class="hl">construo em código.</span></h1>
+    <h1 data-pt="Desenho no Figma e construo em código." data-en="I design in Figma, then build it in code.">Desenho no Figma e construo em código.</h1>
     <p class="lead" data-pt="Sou a Joana, front-end developer e UI/UX designer. Gosto de pegar numa ideia, perceber quem a vai usar e levá-la até uma interface que funciona de verdade, na web ou no telemóvel." data-en="I'm Joana, a front-end developer and UI/UX designer. I like taking an idea, understanding who will use it, and carrying it all the way to an interface that actually works, on the web or on a phone.">Sou a Joana, front-end developer e UI/UX designer. Gosto de pegar numa ideia, perceber quem a vai usar e levá-la até uma interface que funciona de verdade, na web ou no telemóvel.</p>
     <div class="hero-actions">
       <a href="#projetos" class="btn primary" data-pt="Ver projetos" data-en="See my work">Ver projetos</a>
