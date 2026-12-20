@@ -204,11 +204,12 @@
   .role { font-family: var(--display); font-weight: 600; font-size: 1.3rem; letter-spacing: -0.015em; }
   .where { color: var(--muted); margin-bottom: 8px; }
   .role-desc { max-width: 62ch; }
-  .extra { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.5vw, 28px); margin-top: clamp(32px, 5vw, 56px); }
+  .extra { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 28px); margin-top: clamp(32px, 5vw, 56px); }
   .box { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; background: var(--paper); }
   .box h3 { font-size: 1rem; color: var(--muted); font-weight: 500; margin-bottom: 12px; }
   .box strong { font-family: var(--display); font-weight: 600; font-size: 1.15rem; display: block; line-height: 1.3; }
   .box span { color: var(--muted); }
+  .edu-note { margin-top: 10px; font-size: .95rem; color: var(--ink); }
   .langs { list-style: none; display: grid; gap: 8px; }
   .langs li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--line); padding-bottom: 8px; }
   .langs li:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -250,6 +251,8 @@
     .card.featured { flex-direction: column; }
     .card.featured .card-media { min-height: 0; aspect-ratio: 4 / 3; }
     .about { grid-template-columns: 1fr; }
+    .extra { grid-template-columns: 1fr 1fr; }
+    .extra .box:last-child { grid-column: 1 / -1; }
     .case-row { grid-template-columns: 1fr; }
     .case-row .case-side { min-height: 0; aspect-ratio: 4 / 3; border-left: 0; border-top: 1px solid var(--line); }
     .card.case .case-main { aspect-ratio: 4 / 3; }
@@ -546,7 +549,7 @@
     <div class="wrap about">
       <div class="about-text reveal">
         <h2 data-pt="Sobre mim" data-en="About me">Sobre mim</h2>
-        <p data-pt="Estudei Tecnologias e Sistemas de Informação para a Web na ESMAD (P.Porto), e foi aí que percebi que não queria escolher entre design e programação." data-en="I studied Web Information Technologies and Systems at ESMAD (P.Porto), which is where I realised I didn't want to choose between design and development.">Estudei Tecnologias e Sistemas de Informação para a Web na ESMAD (P.Porto), e foi aí que percebi que não queria escolher entre design e programação.</p>
+        <p data-pt="Licenciei-me em Tecnologias e Sistemas de Informação para a Web na ESMAD (P.Porto), em 2026, e foi lá que percebi que não queria escolher entre design e programação." data-en="I graduated in Web Information Technologies and Systems from ESMAD (P.Porto) in 2026, which is where I realised I didn't want to choose between design and development.">Licenciei-me em Tecnologias e Sistemas de Informação para a Web na ESMAD (P.Porto), em 2026, e foi lá que percebi que não queria escolher entre design e programação.</p>
         <p data-pt="Desenhar primeiro ajuda-me a programar melhor, e saber programar ajuda-me a desenhar coisas que dá mesmo para construir. Tenho trabalhado sobretudo com Vue.js na web e React Native no mobile." data-en="Designing first makes me a better developer, and knowing how to code helps me design things that can actually be built. I've mostly worked with Vue.js on the web and React Native on mobile.">Desenhar primeiro ajuda-me a programar melhor, e saber programar ajuda-me a desenhar coisas que dá mesmo para construir. Tenho trabalhado sobretudo com Vue.js na web e React Native no mobile.</p>
       </div>
       <div class="skills reveal">
@@ -582,6 +585,14 @@
           </div>
         </li>
         <li class="reveal">
+          <div class="when" data-pt="Jun 2024" data-en="Jun 2024">Jun 2024</div>
+          <div>
+            <div class="role" data-pt="Técnica de apoio informático" data-en="IT support technician">Técnica de apoio informático</div>
+            <div class="where" data-pt="Eleições Europeias 2024" data-en="2024 European Parliament elections">Eleições Europeias 2024</div>
+            <p class="role-desc" data-pt="Apoio técnico aos equipamentos e sistemas informáticos usados no dia das eleições." data-en="Technical support for the computer equipment and systems used on election day.">Apoio técnico aos equipamentos e sistemas informáticos usados no dia das eleições.</p>
+          </div>
+        </li>
+        <li class="reveal">
           <div class="when" data-pt="Verões" data-en="Summers">Verões</div>
           <div>
             <div class="role" data-pt="Instrutora" data-en="Instructor">Instrutora</div>
@@ -603,13 +614,19 @@
         <div class="box reveal">
           <h3 data-pt="Formação" data-en="Education">Formação</h3>
           <strong data-pt="Licenciatura em Tecnologias e Sistemas de Informação para a Web" data-en="BSc in Web Information Technologies and Systems">Licenciatura em Tecnologias e Sistemas de Informação para a Web</strong>
-          <span>ESMAD, P.Porto</span>
+          <span data-pt="ESMAD, P.Porto · Concluída em 2026" data-en="ESMAD, P.Porto · Completed 2026">ESMAD, P.Porto · Concluída em 2026</span>
+          <p class="edu-note" data-pt="Projeto final e estágio: 17 valores" data-en="Final project and internship: 17/20">Projeto final e estágio: 17 valores</p>
+        </div>
+        <div class="box reveal">
+          <h3 data-pt="Formação complementar" data-en="Further training">Formação complementar</h3>
+          <strong data-pt="Cibersegurança" data-en="Cybersecurity">Cibersegurança</strong>
+          <span data-pt="4 cursos · NAU / Centro Nacional de Cibersegurança · 2025" data-en="4 courses · NAU / Portuguese National Cybersecurity Centre · 2025">4 cursos · NAU / Centro Nacional de Cibersegurança · 2025</span>
         </div>
         <div class="box reveal">
           <h3 data-pt="Línguas" data-en="Languages">Línguas</h3>
           <ul class="langs">
             <li><span data-pt="Português" data-en="Portuguese">Português</span><span data-pt="Nativo" data-en="Native">Nativo</span></li>
-            <li><span data-pt="Inglês" data-en="English">Inglês</span><span data-pt="B2 certificado" data-en="B2 certified">B2 certificado</span></li>
+            <li><span data-pt="Inglês" data-en="English">Inglês</span><span>B2</span></li>
             <li><span data-pt="Espanhol" data-en="Spanish">Espanhol</span><span data-pt="Intermédio" data-en="Intermediate">Intermédio</span></li>
           </ul>
         </div>
